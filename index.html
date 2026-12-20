@@ -1261,6 +1261,103 @@
             </div>
         </div>
 
+                <!-- نافذة منصة الكنائس: الدخول بكود كنيسة أو تسجيل كنيسة جديدة (Multi-Tenant Onboarding) -->
+                <div id="churchPlatformModal" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+                    <div class="bg-white rounded-3xl max-w-lg w-full p-5 space-y-4 shadow-2xl border border-amber-300/60 my-auto max-h-[90vh] overflow-y-auto">
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div>
+                                <h3 class="font-black text-base text-blue-950"><i class="fa-solid fa-church text-amber-600 ml-1"></i> منصة خدمات الكنائس (Multi-Tenant)</h3>
+                                <p class="text-[11px] text-slate-500">كل كنيسة لها بياناتها وشعارها وكود الانضمام المعزول الخاص بها</p>
+                            </div>
+                            <button type="button" onclick="closeChurchPlatformModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-700 font-black">✕</button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="churchTabBtnJoin" type="button" onclick="switchChurchPlatformTab('join')" class="coptic-gradient text-white text-xs font-extrabold py-2.5 rounded-xl shadow">🔑 الدخول بكود كنيسة</button>
+                            <button id="churchTabBtnRegister" type="button" onclick="switchChurchPlatformTab('register')" class="bg-slate-100 text-slate-700 border border-slate-200 text-xs font-extrabold py-2.5 rounded-xl">➕ سجّل كنيستك الجديدة</button>
+                        </div>
+
+                        <!-- تبويب الدخول بكود الكنيسة -->
+                        <div id="churchPanelJoin" class="space-y-3">
+                            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3 space-y-1">
+                                <p class="text-xs font-extrabold text-blue-950">الكنيسة الحالية: <span id="modalCurrentChurchName" class="text-amber-800">خدمة مدارس الأحد</span></p>
+                                <p class="text-[11px] text-slate-600">كود الانضمام: <code id="modalCurrentChurchCode" class="bg-white border border-amber-300 px-2 py-0.5 rounded font-black text-blue-950">SUNDAY-SCHOOL-2026</code></p>
+                            </div>
+                            <div class="flex gap-2">
+                                <input id="joinChurchCodeInput" type="text" placeholder="أدخل كود الكنيسة (مثلاً: SUNDAY-SCHOOL-2026 أو MARGIRGIS-2026)" class="app-input flex-1 text-xs p-2.5 rounded-xl uppercase font-bold">
+                                <button type="button" onclick="joinChurchByCode()" class="coptic-gradient text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow shrink-0">دخول</button>
+                            </div>
+                            <div class="space-y-1.5">
+                                <p class="text-[11px] font-extrabold text-slate-600">الكنائس والخدمات المفعّلة على المنصة:</p>
+                                <div id="activeChurchesDirectoryList" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
+                            </div>
+                        </div>
+
+                        <!-- تبويب تسجيل كنيسة / خدمة جديدة -->
+                        <div id="churchPanelRegister" class="hidden space-y-2.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input id="regChurchName" type="text" placeholder="اسم الكنيسة (مثلاً: كنيسة الشهيد مارجرجس)" class="app-input text-xs p-2.5 rounded-xl">
+                                <input id="regChurchDiocese" type="text" placeholder="الإيبارشية / المدينة" class="app-input text-xs p-2.5 rounded-xl">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input id="regChurchServiceName" type="text" placeholder="اسم الخدمة / الأسرة (مثلاً: خدمة ثانوي بنين)" class="app-input text-xs p-2.5 rounded-xl">
+                                <select id="regChurchCategory" class="app-input text-xs p-2.5 rounded-xl font-bold text-blue-950">
+                                    <option value="ثانوي">خدمة ثانوي</option>
+                                    <option value="إعدادي">خدمة إعدادي</option>
+                                    <option value="جامعة">خدمة جامعة</option>
+                                    <option value="شباب">اجتماع شباب</option>
+                                    <option value="ابتدائي">خدمة ابتدائي</option>
+                                    <option value="عامة">خدمة عامة</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input id="regChurchLeaderName" type="text" placeholder="اسم أمين الخدمة (أدمن الكنيسة)" class="app-input text-xs p-2.5 rounded-xl">
+                                <input id="regChurchLeaderPhone" type="tel" placeholder="رقم موبايل أمين الخدمة" class="app-input phone-input text-xs p-2.5 rounded-xl">
+                            </div>
+                            <input id="regChurchLeaderPass" type="password" placeholder="كلمة سر حساب أمين الخدمة (6 أحرف فأكثر)" class="app-input w-full text-xs p-2.5 rounded-xl">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="cursor-pointer bg-amber-50 hover:bg-amber-100 text-blue-950 border border-amber-300 text-xs font-extrabold px-3 py-2 rounded-xl inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-image text-amber-600"></i> رفع لوجو الكنيسة (اختياري)
+                                    <input id="regChurchLogoInput" type="file" accept="image/*" class="hidden" onchange="previewRegChurchLogo(this)">
+                                </label>
+                                <span id="regChurchLogoStatus" class="text-[10px] text-slate-500">يتم ضغط اللوجو تلقائياً ومجاناً</span>
+                            </div>
+                            <button type="button" onclick="registerNewChurchOnPlatform()" class="w-full coptic-gradient text-white text-xs font-black py-3 rounded-xl shadow">⛪ تسجيل الكنيسة وتوليد كود الانضمام + QR</button>
+                            <div id="regChurchResultBox" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-3 space-y-2 text-center"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- لوحة تحكم إدارة المنصة العليا (Super Admin - لإدارتك فقط) -->
+                <div id="superAdminModal" class="hidden fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+                    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 space-y-4 shadow-2xl border-2 border-amber-400 my-auto max-h-[90vh] overflow-y-auto">
+                        <div class="flex items-center justify-between gap-2 border-b border-amber-100 pb-3">
+                            <div>
+                                <h3 class="font-black text-base text-blue-950">👑 لوحة تحكم المنصة العليا (Super Admin)</h3>
+                                <p class="text-[11px] text-slate-500">قبول وتفعيل الكنائس الجديدة، متابعة الإحصائيات العامة، وإرسال تحديثات لكل الكنائس</p>
+                            </div>
+                            <button type="button" onclick="closeSuperAdminModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-700 font-black">✕</button>
+                        </div>
+
+                        <div id="superAdminStatsGrid" class="grid grid-cols-3 gap-2.5 text-center"></div>
+
+                        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 space-y-2">
+                            <h4 class="text-xs font-extrabold text-indigo-950">📢 إرسال إشعار / تحديث عام لكل الكنائس على المنصة</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <input id="platformBroadcastInput" type="text" maxlength="250" placeholder="اكتب رسالة أو تحديث يظهر في أعلى التطبيق لكل الكنائس..." class="app-input flex-1 min-w-[200px] text-xs p-2.5 rounded-xl">
+                                <button type="button" onclick="sendPlatformBroadcast()" class="bg-indigo-900 hover:bg-indigo-950 text-amber-300 text-xs font-extrabold px-4 py-2.5 rounded-xl shrink-0">إرسال للجميع</button>
+                                <button type="button" onclick="clearPlatformBroadcast()" class="bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 text-xs font-bold px-3 py-2.5 rounded-xl shrink-0">إخفاء</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="text-xs font-extrabold text-blue-950">⛪ الكنائس والخدمات المسجلة على المنصة</h4>
+                            <div id="superAdminChurchesList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+
+
         <!-- ================= LOGGED-IN RESPONSIVE SHELL (Sidebar on Desktop + Bottom Nav on Mobile) ================= -->
         <div class="app-shell-logged relative z-10 flex-1 flex flex-col">
 
@@ -1382,102 +1479,6 @@
                         <span id="headerVerse" class="font-heritage text-sm lg:text-base text-amber-50 leading-snug"></span>
                     </div>
                 </header>
-
-                <!-- نافذة منصة الكنائس: الدخول بكود كنيسة أو تسجيل كنيسة جديدة (Multi-Tenant Onboarding) -->
-                <div id="churchPlatformModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-                    <div class="bg-white rounded-3xl max-w-lg w-full p-5 space-y-4 shadow-2xl border border-amber-300/60 my-auto max-h-[90vh] overflow-y-auto">
-                        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                            <div>
-                                <h3 class="font-black text-base text-blue-950"><i class="fa-solid fa-church text-amber-600 ml-1"></i> منصة خدمات الكنائس (Multi-Tenant)</h3>
-                                <p class="text-[11px] text-slate-500">كل كنيسة لها بياناتها وشعارها وكود الانضمام المعزول الخاص بها</p>
-                            </div>
-                            <button type="button" onclick="closeChurchPlatformModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-700 font-black">✕</button>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2">
-                            <button id="churchTabBtnJoin" type="button" onclick="switchChurchPlatformTab('join')" class="coptic-gradient text-white text-xs font-extrabold py-2.5 rounded-xl shadow">🔑 الدخول بكود كنيسة</button>
-                            <button id="churchTabBtnRegister" type="button" onclick="switchChurchPlatformTab('register')" class="bg-slate-100 text-slate-700 border border-slate-200 text-xs font-extrabold py-2.5 rounded-xl">➕ سجّل كنيستك الجديدة</button>
-                        </div>
-
-                        <!-- تبويب الدخول بكود الكنيسة -->
-                        <div id="churchPanelJoin" class="space-y-3">
-                            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3 space-y-1">
-                                <p class="text-xs font-extrabold text-blue-950">الكنيسة الحالية: <span id="modalCurrentChurchName" class="text-amber-800">خدمة مدارس الأحد</span></p>
-                                <p class="text-[11px] text-slate-600">كود الانضمام: <code id="modalCurrentChurchCode" class="bg-white border border-amber-300 px-2 py-0.5 rounded font-black text-blue-950">SUNDAY-SCHOOL-2026</code></p>
-                            </div>
-                            <div class="flex gap-2">
-                                <input id="joinChurchCodeInput" type="text" placeholder="أدخل كود الكنيسة (مثلاً: SUNDAY-SCHOOL-2026 أو MARGIRGIS-2026)" class="app-input flex-1 text-xs p-2.5 rounded-xl uppercase font-bold">
-                                <button type="button" onclick="joinChurchByCode()" class="coptic-gradient text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow shrink-0">دخول</button>
-                            </div>
-                            <div class="space-y-1.5">
-                                <p class="text-[11px] font-extrabold text-slate-600">الكنائس والخدمات المفعّلة على المنصة:</p>
-                                <div id="activeChurchesDirectoryList" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
-                            </div>
-                        </div>
-
-                        <!-- تبويب تسجيل كنيسة / خدمة جديدة -->
-                        <div id="churchPanelRegister" class="hidden space-y-2.5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <input id="regChurchName" type="text" placeholder="اسم الكنيسة (مثلاً: كنيسة الشهيد مارجرجس)" class="app-input text-xs p-2.5 rounded-xl">
-                                <input id="regChurchDiocese" type="text" placeholder="الإيبارشية / المدينة" class="app-input text-xs p-2.5 rounded-xl">
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <input id="regChurchServiceName" type="text" placeholder="اسم الخدمة / الأسرة (مثلاً: خدمة ثانوي بنين)" class="app-input text-xs p-2.5 rounded-xl">
-                                <select id="regChurchCategory" class="app-input text-xs p-2.5 rounded-xl font-bold text-blue-950">
-                                    <option value="ثانوي">خدمة ثانوي</option>
-                                    <option value="إعدادي">خدمة إعدادي</option>
-                                    <option value="جامعة">خدمة جامعة</option>
-                                    <option value="شباب">اجتماع شباب</option>
-                                    <option value="ابتدائي">خدمة ابتدائي</option>
-                                    <option value="عامة">خدمة عامة</option>
-                                </select>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <input id="regChurchLeaderName" type="text" placeholder="اسم أمين الخدمة (أدمن الكنيسة)" class="app-input text-xs p-2.5 rounded-xl">
-                                <input id="regChurchLeaderPhone" type="tel" placeholder="رقم موبايل أمين الخدمة" class="app-input phone-input text-xs p-2.5 rounded-xl">
-                            </div>
-                            <input id="regChurchLeaderPass" type="password" placeholder="كلمة سر حساب أمين الخدمة (6 أحرف فأكثر)" class="app-input w-full text-xs p-2.5 rounded-xl">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <label class="cursor-pointer bg-amber-50 hover:bg-amber-100 text-blue-950 border border-amber-300 text-xs font-extrabold px-3 py-2 rounded-xl inline-flex items-center gap-1.5">
-                                    <i class="fa-solid fa-image text-amber-600"></i> رفع لوجو الكنيسة (اختياري)
-                                    <input id="regChurchLogoInput" type="file" accept="image/*" class="hidden" onchange="previewRegChurchLogo(this)">
-                                </label>
-                                <span id="regChurchLogoStatus" class="text-[10px] text-slate-500">يتم ضغط اللوجو تلقائياً ومجاناً</span>
-                            </div>
-                            <button type="button" onclick="registerNewChurchOnPlatform()" class="w-full coptic-gradient text-white text-xs font-black py-3 rounded-xl shadow">⛪ تسجيل الكنيسة وتوليد كود الانضمام + QR</button>
-                            <div id="regChurchResultBox" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-3 space-y-2 text-center"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- لوحة تحكم إدارة المنصة العليا (Super Admin - لإدارتك فقط) -->
-                <div id="superAdminModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-                    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 space-y-4 shadow-2xl border-2 border-amber-400 my-auto max-h-[90vh] overflow-y-auto">
-                        <div class="flex items-center justify-between gap-2 border-b border-amber-100 pb-3">
-                            <div>
-                                <h3 class="font-black text-base text-blue-950">👑 لوحة تحكم المنصة العليا (Super Admin)</h3>
-                                <p class="text-[11px] text-slate-500">قبول وتفعيل الكنائس الجديدة، متابعة الإحصائيات العامة، وإرسال تحديثات لكل الكنائس</p>
-                            </div>
-                            <button type="button" onclick="closeSuperAdminModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-700 font-black">✕</button>
-                        </div>
-
-                        <div id="superAdminStatsGrid" class="grid grid-cols-3 gap-2.5 text-center"></div>
-
-                        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 space-y-2">
-                            <h4 class="text-xs font-extrabold text-indigo-950">📢 إرسال إشعار / تحديث عام لكل الكنائس على المنصة</h4>
-                            <div class="flex flex-wrap gap-2">
-                                <input id="platformBroadcastInput" type="text" maxlength="250" placeholder="اكتب رسالة أو تحديث يظهر في أعلى التطبيق لكل الكنائس..." class="app-input flex-1 min-w-[200px] text-xs p-2.5 rounded-xl">
-                                <button type="button" onclick="sendPlatformBroadcast()" class="bg-indigo-900 hover:bg-indigo-950 text-amber-300 text-xs font-extrabold px-4 py-2.5 rounded-xl shrink-0">إرسال للجميع</button>
-                                <button type="button" onclick="clearPlatformBroadcast()" class="bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 text-xs font-bold px-3 py-2.5 rounded-xl shrink-0">إخفاء</button>
-                            </div>
-                        </div>
-
-                        <div class="space-y-2">
-                            <h4 class="text-xs font-extrabold text-blue-950">⛪ الكنائس والخدمات المسجلة على المنصة</h4>
-                            <div id="superAdminChurchesList" class="space-y-2 max-h-72 overflow-y-auto"></div>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- ================= MAIN CONTENT AREA ================= -->
                 <main class="relative z-10 flex-1 p-4 pb-24 lg:px-0 lg:pt-5 lg:pb-8 space-y-5">
