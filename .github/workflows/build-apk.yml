@@ -10,6 +10,7 @@ on:
       - 'sw.js'
       - 'icon-192.png'
       - 'icon-512.png'
+      - 'platform-bg.jpg'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
@@ -37,7 +38,7 @@ jobs:
       - name: Prepare Capacitor workspace
         run: |
           mkdir -p /tmp/apk-build/www
-          cp index.html manifest.json sw.js icon-192.png icon-512.png privacy-policy.html /tmp/apk-build/www/
+          cp index.html manifest.json sw.js icon-192.png icon-512.png platform-bg.jpg privacy-policy.html /tmp/apk-build/www/
           cd /tmp/apk-build
           cat > package.json <<'EOF'
           {

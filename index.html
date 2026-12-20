@@ -43,7 +43,7 @@
             --input-border: #d8e0ec;
             --text-main: #0f1e36;
             --text-sub: #516079;
-            --church-bg-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='25%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23234b9a' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%2308142b' stop-opacity='0.95'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23e0ad48' stroke-opacity='0.14'%3E%3Cpath d='M100 400V180a200 200 0 0 1 400 0v220' stroke-width='2'/%3E%3Cpath d='M160 400V210a140 140 0 0 1 280 0v190' stroke-width='1.5'/%3E%3Cpath d='M300 70v170M235 135h130' stroke-width='4' stroke-opacity='0.22'/%3E%3Ccircle cx='300' cy='135' r='44' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3C/g%3E%3C/svg%3E");
+            --church-bg-url: url("./platform-bg.jpg");
         }
 
         body[data-theme="dark"] {
@@ -6457,11 +6457,13 @@
         }
 
         // ================= BRANDING (خلفية الكنيسة وأيقونة الخدمة - قابلة للتخصيص لكل كنيسة) =================
-        const UNIVERSAL_CHURCH_BG_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='25%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23234b9a' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%2308142b' stop-opacity='0.95'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23e0ad48' stroke-opacity='0.14'%3E%3Cpath d='M100 400V180a200 200 0 0 1 400 0v220' stroke-width='2'/%3E%3Cpath d='M160 400V210a140 140 0 0 1 280 0v190' stroke-width='1.5'/%3E%3Cpath d='M300 70v170M235 135h130' stroke-width='4' stroke-opacity='0.22'/%3E%3Ccircle cx='300' cy='135' r='44' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3C/g%3E%3C/svg%3E")`;
+        const UNIVERSAL_CHURCH_BG_SVG = `url("./platform-bg.jpg")`;
+        const DEFAULT_PLATFORM_ICON = './icon-192.png';
 
         function applyBrandVisuals() {
             const customBg = (state.appSettings && state.appSettings.customBgImage) || '';
             const customIcon = (state.appSettings && state.appSettings.customIconImage) || '';
+            const effectiveIcon = customIcon || DEFAULT_PLATFORM_ICON;
 
             document.documentElement.style.setProperty('--church-bg-url', customBg ? `url('${customBg}')` : UNIVERSAL_CHURCH_BG_SVG);
 
@@ -6474,8 +6476,8 @@
                 const el = document.getElementById(imgId);
                 const fb = document.getElementById(fbId);
                 if (!el) return;
-                if (customIcon) {
-                    if (el.getAttribute('src') !== customIcon) el.setAttribute('src', customIcon);
+                if (effectiveIcon) {
+                    if (el.getAttribute('src') !== effectiveIcon) el.setAttribute('src', effectiveIcon);
                     el.classList.remove('hidden');
                     if (fb) fb.classList.add('hidden');
                 } else {
