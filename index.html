@@ -1256,6 +1256,22 @@
                             </button>
                         </div>
 
+                        <footer class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-700/70 text-center space-y-2">
+                            <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                                صُمم بواسطة <span class="text-blue-950 dark:text-amber-300 font-black">kerollous fawzy</span>
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px]">
+                                <a href="mailto:kerollousfawzy@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-900 border border-slate-200 font-bold transition">
+                                    <i class="fa-solid fa-envelope text-amber-600"></i>
+                                    <span dir="ltr">kerollousfawzy@gmail.com</span>
+                                </a>
+                                <button type="button" onclick="openPlatformSupportWhatsApp()" aria-label="الواتساب والدعم الفني" title="تواصل مباشر عبر واتساب" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm transition">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>الواتساب والدعم</span>
+                                </button>
+                            </div>
+                        </footer>
+
                     </div>
                 </section>
             </div>
@@ -3129,6 +3145,22 @@
                     </section>
 
                 </main>
+
+                <footer class="mx-4 lg:mx-6 mt-2 mb-24 lg:mb-6 pt-3 pb-4 px-4 rounded-2xl bg-white/85 dark:bg-slate-900/75 border border-amber-300/40 shadow-sm text-center space-y-2 backdrop-blur-sm">
+                    <p class="text-xs font-bold text-slate-600 dark:text-slate-300">
+                        صُمم بواسطة <span class="text-blue-950 dark:text-amber-300 font-black">kerollous fawzy</span>
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-[11px]">
+                        <a href="mailto:kerollousfawzy@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-900 border border-slate-200 font-bold transition">
+                            <i class="fa-solid fa-envelope text-amber-600"></i>
+                            <span dir="ltr">kerollousfawzy@gmail.com</span>
+                        </a>
+                        <button type="button" onclick="openPlatformSupportWhatsApp()" aria-label="الواتساب والدعم الفني" title="تواصل مباشر عبر واتساب" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm transition">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>الواتساب والدعم</span>
+                        </button>
+                    </div>
+                </footer>
             </div>
         </div>
 
@@ -6454,6 +6486,12 @@
                     });
             }
             return Promise.resolve(true);
+        }
+
+        function openPlatformSupportWhatsApp() {
+            const msg = encodeURIComponent('سلام ونعمة، أتواصل معك بخصوص منصة خدمة مدارس الأحد');
+            const target = 'https://wa.me/' + ['2015', '0175', '7757'].join('') + '?text=' + msg;
+            window.open(target, '_blank', 'noopener,noreferrer');
         }
 
         // ================= BRANDING (خلفية الكنيسة وأيقونة الخدمة - قابلة للتخصيص لكل كنيسة) =================
