@@ -1,0 +1,131 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'manifest.json'
+      - 'sw.js'
+      - 'icon-192.png'
+      - 'icon-512.png'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare Capacitor workspace
+        run: |
+          mkdir -p /tmp/apk-build/www
+          cp index.html manifest.json sw.js icon-192.png icon-512.png privacy-policy.html /tmp/apk-build/www/
+          cd /tmp/apk-build
+          cat > package.json <<'EOF'
+          {
+            "name": "sunday-school-platform-app",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/core": "^6.1.2",
+              "@capacitor/android": "^6.1.2"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^6.1.2"
+            }
+          }
+          EOF
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.sundayschool.platform",
+            "appName": "خدمة مدارس الأحد",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https"
+            },
+            "android": {
+              "allowMixedContent": true
+            }
+          }
+          EOF
+          npm install
+          npx cap add android
+
+      - name: Configure Android permissions and app icons
+        run: |
+          cd /tmp/apk-build
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          txt = p.read_text(encoding="utf-8")
+          perms = [
+              '<uses-permission android:name="android.permission.CAMERA" />',
+              '<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />',
+              '<uses-feature android:name="android.hardware.camera" android:required="false" />'
+          ]
+          for perm in perms:
+              if perm not in txt:
+                  txt = txt.replace('<application', perm + '\n    <application', 1)
+          p.write_text(txt, encoding="utf-8")
+          PY
+
+          # Apply app icon to all mipmap densities and remove adaptive XML override so our PNG icon always shows cleanly
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for dir in android/app/src/main/res/mipmap-*; do
+            if [ -d "$dir" ]; then
+              cp www/icon-512.png "$dir/ic_launcher.png"
+              cp www/icon-512.png "$dir/ic_launcher_round.png"
+              cp www/icon-512.png "$dir/ic_launcher_foreground.png"
+            fi
+          done
+          npx cap sync android
+
+      - name: Build Android APK
+        run: |
+          cd /tmp/apk-build/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          mkdir -p "${{ github.workspace }}/dist-apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "${{ github.workspace }}/dist-apk/sunday-school-platform.apk"
+          ls -lh "${{ github.workspace }}/dist-apk/sunday-school-platform.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sunday-school-platform-apk
+          path: dist-apk/sunday-school-platform.apk
+          retention-days: 90
+
+      - name: Publish APK to GitHub Release (on main)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: "منصة خدمة مدارس الأحد (أحدث نسخة APK)"
+          body: |
+            أحدث نسخة رسمية من تطبيق **منصة خدمة مدارس الأحد** متعددة الكنائس للأندرويد.
+
+            ### طريقة التثبيت:
+            1. اضغط على ملف **`sunday-school-platform.apk`** بالأسفل لتحميله على موبايلك.
+            2. افتح الملف ووافق على التثبيت (Install from unknown sources لو طلبها الموبايل أول مرة).
+            3. يمكنك تثبيته بجانب تطبيق أسرة البطاركة بدون أي تعارض (معرّف مستقل `com.sundayschool.platform`).
+          files: dist-apk/sunday-school-platform.apk
+          make_latest: true
