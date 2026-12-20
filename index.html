@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>خدمة ثانوي بنين - أسرة البطاركة</title>
+    <title>خدمة مدارس الأحد — منصة خدمات الكنائس</title>
     <link rel="manifest" href="./manifest.json">
     <link id="appFavicon" rel="icon" type="image/png" href="./icon-192.png">
     <link id="appAppleIcon" rel="apple-touch-icon" href="./icon-192.png">
@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="أسرة البطاركة">
+    <meta name="apple-mobile-web-app-title" content="خدمة مدارس الأحد">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cairo + Amiri -->
@@ -43,7 +43,7 @@
             --input-border: #d8e0ec;
             --text-main: #0f1e36;
             --text-sub: #516079;
-            --church-bg-url: url('church-bg.jpg');
+            --church-bg-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='25%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23234b9a' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%2308142b' stop-opacity='0.95'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23e0ad48' stroke-opacity='0.14'%3E%3Cpath d='M100 400V180a200 200 0 0 1 400 0v220' stroke-width='2'/%3E%3Cpath d='M160 400V210a140 140 0 0 1 280 0v190' stroke-width='1.5'/%3E%3Cpath d='M300 70v170M235 135h130' stroke-width='4' stroke-opacity='0.22'/%3E%3Ccircle cx='300' cy='135' r='44' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3C/g%3E%3C/svg%3E");
         }
 
         body[data-theme="dark"] {
@@ -966,7 +966,7 @@
         <div id="authScreen" class="fixed inset-0 z-40 overflow-y-auto bg-[var(--ivory-bg)]">
             <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
 
-                <!-- اللوحة اليمنى: هوية الكنيسة وأسرة البطاركة -->
+                <!-- اللوحة اليمنى: هوية الكنيسة وخدمة مدارس الأحد -->
                 <section class="lg:col-span-5 city-of-light-bg text-white flex flex-col justify-between p-6 pt-8 pb-9 lg:p-10 relative overflow-hidden">
                     <div class="absolute inset-0 light-rays"></div>
                     <div class="hidden lg:block absolute inset-4 rounded-3xl border border-amber-200/15 pointer-events-none"></div>
@@ -975,7 +975,7 @@
                     <div class="relative z-10 hidden lg:flex items-center justify-between">
                         <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-200 bg-slate-950/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-300/25">
                             <i class="fa-solid fa-cross text-amber-400"></i>
-                            أسرة البطاركة — ثانوي بنين
+                            خدمة مدارس الأحد
                         </span>
                     </div>
 
@@ -984,7 +984,7 @@
                         <div class="relative w-24 h-24 lg:w-28 lg:h-28 mx-auto flex items-center justify-center">
                             <div class="absolute inset-0 rounded-full bg-amber-400/20 blur-xl"></div>
                             <div class="relative w-20 h-20 lg:w-24 lg:h-24 rounded-3xl overflow-hidden bg-gradient-to-b from-amber-400/20 to-blue-950/90 border-2 border-amber-300/75 icon-glow flex items-center justify-center backdrop-blur-md">
-                                <img id="authIconImg" src="family-icon.jpg" alt="أيقونة أسرة البطاركة"
+                                <img id="authIconImg" src="" alt="أيقونة خدمة مدارس الأحد"
                                      class="w-full h-full object-cover"
                                      onload="this.classList.remove('hidden'); document.getElementById('authIconFallback').classList.add('hidden');"
                                      onerror="this.classList.add('hidden'); document.getElementById('authIconFallback').classList.remove('hidden');">
@@ -998,8 +998,8 @@
                             </div>
                         </div>
 
-                        <p id="loginChurchName" class="font-heritage text-base lg:text-lg text-amber-200 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">كنيسة السيدة العذراء مريم بمدينة النور</p>
-                        <h1 id="loginServiceName" class="text-xl lg:text-3xl font-black text-white leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">خدمة ثانوي بنين (أسرة البطاركة)</h1>
+                        <p id="loginChurchName" class="font-heritage text-base lg:text-lg text-amber-200 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">منصة خدمة مدارس الأحد</p>
+                        <h1 id="loginServiceName" class="text-xl lg:text-3xl font-black text-white leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">خدمة مدارس الأحد</h1>
                         <div class="gold-divider w-32 mx-auto rounded-full opacity-90"></div>
                         <p class="hidden lg:block text-xs text-blue-100/80 max-w-sm mx-auto leading-relaxed pt-1">
                             منصة متكاملة للمخدومين والخدام وأمين الخدمة لمتابعة الاجتماعات، الطايو، الفقرات، الترانيم، والافتقاد.
@@ -1010,7 +1010,7 @@
                     <div class="relative z-10 text-center pt-2 lg:pt-4 lg:border-t lg:border-white/10 space-y-2">
                         <p id="cloudStatusBadge" class="text-[11px] bg-slate-950/60 backdrop-blur-md border border-amber-300/25 inline-block px-3.5 py-1.5 rounded-full text-amber-100">⏳ جاري الاتصال بالسحابة...</p>
                         <div class="flex flex-wrap items-center justify-center gap-2">
-                            <span id="authActiveChurchCodeBadge" class="text-[10px] font-extrabold bg-white/10 border border-white/20 text-amber-200 px-3 py-1 rounded-full">⛪ كود الكنيسة: PATRIARCHS-2026</span>
+                            <span id="authActiveChurchCodeBadge" class="text-[10px] font-extrabold bg-white/10 border border-white/20 text-amber-200 px-3 py-1 rounded-full">⛪ كود الكنيسة: SUNDAY-SCHOOL-2026</span>
                             <button type="button" onclick="openChurchPlatformModal('join')" class="text-[11px] font-extrabold bg-amber-400 hover:bg-amber-500 text-slate-950 px-3.5 py-1.5 rounded-full shadow transition">
                                 ⛪ تبديل الكنيسة / سجّل كنيستك
                             </button>
@@ -1122,7 +1122,7 @@
                         <!-- 2. REGISTER FORM (جميع الأدوار: مخدوم / خادم / أمين الخدمة محفوظة 100%) -->
                         <div id="registerBox" class="hidden space-y-3">
                             <div class="space-y-0.5">
-                                <h2 class="font-extrabold text-lg text-blue-950">إنشاء حساب جديد في أسرة البطاركة</h2>
+                                <h2 class="font-extrabold text-lg text-blue-950">إنشاء حساب جديد في خدمة مدارس الأحد</h2>
                                 <p class="text-xs text-slate-500">اختر نوع الحساب وأكمل بياناتك للانضمام</p>
                             </div>
 
@@ -1270,14 +1270,14 @@
                 <div class="sidebar-brand-block">
                     <div class="flex items-center gap-2.5">
                         <div class="w-10 h-10 rounded-xl overflow-hidden bg-blue-950 border border-amber-400/60 flex items-center justify-center shrink-0">
-                            <img id="sidebarIconImg" src="family-icon.jpg" alt="شعار الأسرة"
+                            <img id="sidebarIconImg" src="" alt="شعار الأسرة"
                                  class="w-full h-full object-cover"
                                  onload="this.classList.remove('hidden'); document.getElementById('sidebarIconFallback').classList.add('hidden');"
                                  onerror="this.classList.add('hidden'); document.getElementById('sidebarIconFallback').classList.remove('hidden');">
                             <i id="sidebarIconFallback" class="hidden fa-solid fa-cross text-amber-400 text-base"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs font-black text-blue-950 truncate">أسرة البطاركة</p>
+                            <p class="text-xs font-black text-blue-950 truncate">خدمة مدارس الأحد</p>
                             <p class="text-[10px] text-slate-500 truncate">خدمة ثانوي بنين</p>
                         </div>
                     </div>
@@ -1326,7 +1326,7 @@
                         <div class="flex items-center gap-3 min-w-0">
                             <!-- أيقونة الأسرة في الهيدر -->
                             <div class="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl overflow-hidden bg-gradient-to-b from-amber-400/25 to-blue-950/80 border border-amber-300/70 flex items-center justify-center shadow-[0_0_15px_rgba(245,185,66,0.28)] shrink-0">
-                                <img id="headerIconImg" src="family-icon.jpg" alt="شعار أسرة البطاركة"
+                                <img id="headerIconImg" src="" alt="شعار خدمة مدارس الأحد"
                                      class="w-full h-full object-cover"
                                      onload="this.classList.remove('hidden'); document.getElementById('headerIconFallback').classList.add('hidden');"
                                      onerror="this.classList.add('hidden'); document.getElementById('headerIconFallback').classList.remove('hidden');">
@@ -1337,8 +1337,8 @@
                                 </svg>
                             </div>
                             <div class="min-w-0">
-                                <p id="headerChurchName" class="font-heritage text-xs lg:text-sm text-amber-200 truncate drop-shadow">كنيسة السيدة العذراء مريم بمدينة النور</p>
-                                <h1 id="headerServiceName" class="font-extrabold text-sm lg:text-xl leading-tight truncate drop-shadow">خدمة ثانوي بنين (أسرة البطاركة)</h1>
+                                <p id="headerChurchName" class="font-heritage text-xs lg:text-sm text-amber-200 truncate drop-shadow">منصة خدمة مدارس الأحد</p>
+                                <h1 id="headerServiceName" class="font-extrabold text-sm lg:text-xl leading-tight truncate drop-shadow">خدمة مدارس الأحد</h1>
                                 <p id="roleSubtext" class="text-[11px] lg:text-xs text-blue-100/95 font-semibold mt-0.5 truncate"></p>
                             </div>
                         </div>
@@ -1402,11 +1402,11 @@
                         <!-- تبويب الدخول بكود الكنيسة -->
                         <div id="churchPanelJoin" class="space-y-3">
                             <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3 space-y-1">
-                                <p class="text-xs font-extrabold text-blue-950">الكنيسة الحالية: <span id="modalCurrentChurchName" class="text-amber-800">أسرة البطاركة</span></p>
-                                <p class="text-[11px] text-slate-600">كود الانضمام: <code id="modalCurrentChurchCode" class="bg-white border border-amber-300 px-2 py-0.5 rounded font-black text-blue-950">PATRIARCHS-2026</code></p>
+                                <p class="text-xs font-extrabold text-blue-950">الكنيسة الحالية: <span id="modalCurrentChurchName" class="text-amber-800">خدمة مدارس الأحد</span></p>
+                                <p class="text-[11px] text-slate-600">كود الانضمام: <code id="modalCurrentChurchCode" class="bg-white border border-amber-300 px-2 py-0.5 rounded font-black text-blue-950">SUNDAY-SCHOOL-2026</code></p>
                             </div>
                             <div class="flex gap-2">
-                                <input id="joinChurchCodeInput" type="text" placeholder="أدخل كود الكنيسة (مثلاً: PATRIARCHS-2026 أو MARGIRGIS-2026)" class="app-input flex-1 text-xs p-2.5 rounded-xl uppercase font-bold">
+                                <input id="joinChurchCodeInput" type="text" placeholder="أدخل كود الكنيسة (مثلاً: SUNDAY-SCHOOL-2026 أو MARGIRGIS-2026)" class="app-input flex-1 text-xs p-2.5 rounded-xl uppercase font-bold">
                                 <button type="button" onclick="joinChurchByCode()" class="coptic-gradient text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow shrink-0">دخول</button>
                             </div>
                             <div class="space-y-1.5">
@@ -1496,7 +1496,7 @@
                                 <i class="fa-solid fa-cake-candles text-3xl text-amber-200 animate-bounce"></i>
                             </div>
                             <h3 id="youthBirthdayTitle" class="font-extrabold text-base lg:text-lg">عيد ميلاد سعيد يا بطل!</h3>
-                            <p id="youthBirthdayMsg" class="text-xs lg:text-sm text-white/95 leading-relaxed">أسرة البطاركة وكنيسة السيدة العذراء مريم بمدينة النور تهنئك بعيد ميلادك وتصلي لك بسنة جديدة مليئة بالنعمة والنجاح مع المسيح ✙</p>
+                            <p id="youthBirthdayMsg" class="text-xs lg:text-sm text-white/95 leading-relaxed">خدمة مدارس الأحد ومنصة خدمة مدارس الأحد تهنئك بعيد ميلادك وتصلي لك بسنة جديدة مليئة بالنعمة والنجاح مع المسيح ✙</p>
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -1517,7 +1517,7 @@
                         <div class="relative overflow-hidden bg-gradient-to-l from-amber-600 via-amber-700 to-amber-800 text-white p-5 rounded-3xl shadow-lg flex justify-between items-center gap-4 border border-amber-300/40">
                             <div class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></div>
                             <div class="relative z-10">
-                                <span class="bg-blue-950/35 text-amber-100 text-[11px] px-3 py-0.5 rounded-full font-bold">✙ موعد اجتماع أسرة البطاركة الأسبوعي</span>
+                                <span class="bg-blue-950/35 text-amber-100 text-[11px] px-3 py-0.5 rounded-full font-bold">✙ موعد اجتماع خدمة مدارس الأحد الأسبوعي</span>
                                 <h3 id="headerMeetingTime" class="font-black text-base lg:text-xl mt-2">الجمعة من كل أسبوع الساعة 6:30 مساءً</h3>
                                 <p id="nextFridayDateBadge" class="text-xs font-bold text-amber-50 bg-blue-950/35 inline-block px-3 py-1 rounded-lg mt-1.5">📅 الاجتماع القادم: الجمعة</p>
                                 <p class="text-xs text-amber-100 mt-1.5">احرص على الحضور والمشاركة لزيادة رصيد الطايو!</p>
@@ -1683,7 +1683,7 @@
                                     <span class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold px-3 py-0.5 rounded-full">
                                         <i class="fa-solid fa-fire text-amber-300"></i> تتجدد تلقائياً كل يوم الساعة 12 منتصف الليل
                                     </span>
-                                    <h2 class="font-black text-base lg:text-xl text-white mt-2">أنشطة اليوم التفاعلية لأسرة البطاركة</h2>
+                                    <h2 class="font-black text-base lg:text-xl text-white mt-2">أنشطة اليوم التفاعلية لخدمة مدارس الأحد</h2>
                                     <p id="dailyHeaderDateLabel" class="text-xs text-blue-100 mt-0.5">اليوم</p>
                                 </div>
                                 <div class="bg-slate-950/55 border border-amber-300/30 rounded-2xl px-3.5 py-2 text-center shrink-0">
@@ -2159,7 +2159,7 @@
                             <div class="tayo-gradient text-white p-5 lg:p-6 rounded-3xl shadow-lg flex justify-between items-center gap-4 border border-amber-200/50 relative overflow-hidden">
                                 <div class="absolute -left-5 -top-5 w-28 h-28 rounded-full bg-white/10"></div>
                                 <div class="relative z-10">
-                                    <span class="bg-black/20 text-xs px-3 py-0.5 rounded-full font-extrabold">رصيدك في أسرة البطاركة</span>
+                                    <span class="bg-black/20 text-xs px-3 py-0.5 rounded-full font-extrabold">رصيدك في خدمة مدارس الأحد</span>
                                     <h3 class="text-base lg:text-lg font-extrabold mt-1.5 text-amber-50">إجمالي نقاط الطايو الخاصة بك</h3>
                                     <p class="text-xs text-amber-100 mt-1">تُضاف بواسطة الخدام على الحضور والاعتراف والتناول والمشاركة</p>
                                 </div>
@@ -2173,7 +2173,7 @@
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                                 <div class="patriarch-card p-5 rounded-3xl space-y-3">
                                     <div class="flex justify-between items-center border-b border-amber-100 pb-2.5">
-                                        <span class="bg-blue-950 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">✙ كارت عضوية أسرة البطاركة</span>
+                                        <span class="bg-blue-950 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">✙ كارت عضوية خدمة مدارس الأحد</span>
                                         <button onclick="openEditProfileModal()" class="text-xs bg-amber-50 hover:bg-blue-900 hover:text-white text-blue-950 border border-amber-200 font-bold px-3 py-1.5 rounded-xl transition">
                                             <i class="fa-solid fa-pen ml-1"></i> تعديل بياناتي
                                         </button>
@@ -3233,7 +3233,7 @@
 
                 <!-- قسم تخصيص صورة خلفية الكنيسة وأيقونة الأسرة -->
                 <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
-                    <h4 class="font-extrabold text-xs text-blue-950"><i class="fa-solid fa-palette text-amber-600 ml-1"></i> خلفية الكنيسة وأيقونة أسرة البطاركة</h4>
+                    <h4 class="font-extrabold text-xs text-blue-950"><i class="fa-solid fa-palette text-amber-600 ml-1"></i> خلفية الكنيسة وأيقونة خدمة مدارس الأحد</h4>
                     <p class="text-[11px] text-slate-600">ارفع الصورتين من جهازك مرة واحدة وسيتم حفظهما سحابياً وتحديث التطبيق عند جميع المخدومين والخدام فوراً:</p>
 
                     <div class="bg-white p-2.5 rounded-xl border border-amber-100 space-y-1.5">
@@ -3247,7 +3247,7 @@
                     </div>
 
                     <div class="bg-white p-2.5 rounded-xl border border-amber-100 space-y-1.5">
-                        <label class="text-xs font-bold text-blue-950 block"><i class="fa-solid fa-crown text-amber-600 ml-1"></i> أيقونة / شعار أسرة البطاركة:</label>
+                        <label class="text-xs font-bold text-blue-950 block"><i class="fa-solid fa-crown text-amber-600 ml-1"></i> أيقونة / شعار خدمة مدارس الأحد:</label>
                         <input id="setIconFile" type="file" accept="image/*" onchange="handleBrandImageUpload(this, 'icon')" class="w-full text-[11px] text-slate-600">
                         <input id="setIconUrl" type="url" placeholder="أو ضع رابط مباشر للأيقونة (اختياري)" class="app-input w-full text-xs p-2 rounded-lg">
                         <div id="previewIconWrap" class="hidden flex items-center gap-2">
@@ -3296,7 +3296,7 @@
                 <div class="flex justify-between items-center border-b border-amber-100 pb-2.5">
                     <h3 class="font-extrabold text-sm text-blue-950 flex items-center gap-2">
                         <i class="fa-solid fa-mobile-screen-button text-amber-500"></i>
-                        تثبيت تطبيق أسرة البطاركة
+                        تثبيت تطبيق خدمة مدارس الأحد
                     </h3>
                     <button onclick="closeInstallGuideModal()" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark"></i></button>
                 </div>
@@ -3569,18 +3569,18 @@
         const SESSION_CHAT_THREAD_KEY = 'thanawy_patriarchs_chat_thread';
 
         // ================= MULTI-TENANT CHURCH PLATFORM & SUPER ADMIN =================
-        const ACTIVE_CHURCH_STORAGE_KEY = 'thanawy_platform_active_church_v1';
-        const DEFAULT_CHURCH_ID = 'patriarchs_default';
+        const ACTIVE_CHURCH_STORAGE_KEY = 'sunday_school_platform_active_church_v1';
+        const DEFAULT_CHURCH_ID = 'sunday_school_default';
         const DEFAULT_CHURCH_RECORD = {
             id: DEFAULT_CHURCH_ID,
-            code: 'PATRIARCHS-2026',
-            name: 'كنيسة السيدة العذراء مريم بمدينة النور',
-            diocese: 'مدينة النور',
-            serviceName: 'خدمة ثانوي بنين (أسرة البطاركة)',
-            category: 'ثانوي',
+            code: 'SUNDAY-SCHOOL-2026',
+            name: 'منصة خدمة مدارس الأحد',
+            diocese: 'الكنيسة القبطية الأرثوذكسية',
+            serviceName: 'خدمة مدارس الأحد',
+            category: 'عامة',
             status: 'active',
             leaderName: 'kerollous fawzy',
-            dbRoot: 'thanawyPatriarchsMasterV10'
+            dbRoot: 'sundaySchoolPlatformV1'
         };
 
         let platformChurchesRegistry = { [DEFAULT_CHURCH_ID]: { ...DEFAULT_CHURCH_RECORD } };
@@ -3603,7 +3603,7 @@
         })();
 
         function getActiveChurchDbRoot() {
-            if (!activeChurchId || activeChurchId === DEFAULT_CHURCH_ID) return 'thanawyPatriarchsMasterV10';
+            if (!activeChurchId || activeChurchId === DEFAULT_CHURCH_ID) return 'sundaySchoolPlatformV1';
             const cleanId = String(activeChurchId).replace(/[^a-zA-Z0-9_-]/g, '_');
             return 'churches/' + cleanId;
         }
@@ -3680,7 +3680,7 @@
             const rec = getActiveChurchRecord();
             const nEl = document.getElementById('modalCurrentChurchName');
             const cEl = document.getElementById('modalCurrentChurchCode');
-            if (nEl) nEl.textContent = rec.serviceName || rec.name || 'أسرة البطاركة';
+            if (nEl) nEl.textContent = rec.serviceName || rec.name || 'خدمة مدارس الأحد';
             if (cEl) cEl.textContent = rec.code || activeChurchCode;
             switchChurchPlatformTab(tab || 'join');
             renderActiveChurchesDirectory();
@@ -3713,6 +3713,7 @@
             try {
                 localStorage.setItem(ACTIVE_CHURCH_STORAGE_KEY, JSON.stringify({ id: activeChurchId, code: activeChurchCode }));
                 localStorage.removeItem(SESSION_UID_KEY);
+                localStorage.removeItem('thanawy_patriarchs_local_cache_v1');
                 const url = new URL(window.location.href);
                 url.searchParams.set('church', activeChurchCode);
                 window.location.href = url.toString();
@@ -3725,7 +3726,7 @@
             const inp = document.getElementById('joinChurchCodeInput');
             const code = (inp ? inp.value : '').trim().toUpperCase();
             if (!code) {
-                showToast('⚠️ أدخل الكود', 'اكتب كود الكنيسة أولاً (مثلاً PATRIARCHS-2026).');
+                showToast('⚠️ أدخل الكود', 'اكتب كود الكنيسة أولاً (مثلاً SUNDAY-SCHOOL-2026).');
                 return;
             }
             const found = Object.values(platformChurchesRegistry).find(c => String(c.code || '').toUpperCase() === code);
@@ -3734,7 +3735,7 @@
                 return;
             }
             if (found.status !== 'active') {
-                showToast('⏳ بانتظار التفعيل', 'هذه الكنيسة مسجلة وبانتظار موافقة وتفعيل إدارة المنصة (Super Admin).');
+                showToast('⏸️ الكنيسة موقوفة مؤقتاً', 'تواصل مع إدارة المنصة لتفعيل الكنيسة.');
                 return;
             }
             switchActiveChurchContext(found, true);
@@ -3791,13 +3792,20 @@
         async function registerNewChurchOnPlatform() {
             const name = (document.getElementById('regChurchName')?.value || '').trim();
             const diocese = (document.getElementById('regChurchDiocese')?.value || '').trim();
-            const serviceName = (document.getElementById('regChurchServiceName')?.value || '').trim();
-            const category = (document.getElementById('regChurchCategory')?.value || 'ثانوي').trim();
+            const serviceName = (document.getElementById('regChurchServiceName')?.value || '').trim() || 'خدمة مدارس الأحد';
+            const category = (document.getElementById('regChurchCategory')?.value || 'عامة').trim();
             const leaderName = (document.getElementById('regChurchLeaderName')?.value || '').trim();
-            const leaderPhone = (document.getElementById('regChurchLeaderPhone')?.value || '').trim();
+            const rawPhone = (document.getElementById('regChurchLeaderPhone')?.value || '').trim();
+            const leaderPhone = typeof normalizePhone === 'function' ? normalizePhone(rawPhone) : rawPhone;
             const leaderPass = (document.getElementById('regChurchLeaderPass')?.value || '').trim();
-            if (!name || !serviceName || !leaderName || !leaderPhone || leaderPass.length < 6) {
-                showToast('⚠️ بيانات ناقصة', 'أكمل اسم الكنيسة، اسم الخدمة، بيانات أمين الخدمة، وكلمة سر 6 أحرف فأكثر.');
+            const resBox = document.getElementById('regChurchResultBox');
+
+            if (!name || !leaderName || !leaderPhone || leaderPass.length < 4) {
+                showToast('⚠️ بيانات ناقصة', 'أكمل اسم الكنيسة، اسم أمين الخدمة، رقم الموبايل، وكلمة سر (4 أحرف فأكثر).');
+                if (resBox) {
+                    resBox.classList.remove('hidden');
+                    resBox.innerHTML = '<p class="text-xs font-bold text-red-700">⚠️ من فضلك أكمل اسم الكنيسة، اسم أمين الخدمة، رقم الموبايل، وكلمة السر (4 أحرف فأكثر).</p>';
+                }
                 return;
             }
             const churchId = 'church_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
@@ -3806,13 +3814,13 @@
                 id: churchId,
                 code,
                 name,
-                diocese: diocese || 'مصر',
+                diocese: diocese || 'الكنيسة القبطية الأرثوذكسية',
                 serviceName,
                 category,
                 leaderName,
                 leaderPhone,
                 logo: tempRegChurchLogoBase64 || '',
-                status: 'pending',
+                status: 'active',
                 createdAt: new Date().toISOString()
             };
             const initialLeaderUser = {
@@ -3820,25 +3828,38 @@
                 name: leaderName,
                 phone: leaderPhone,
                 password: leaderPass,
+                hasLogin: true,
                 role: 'leader',
                 stage: 'كل المراحل',
+                tayoBalance: 0,
                 tayoPoints: 0,
                 createdAt: new Date().toISOString()
             };
             const initialChurchState = {
-                churchSettings: {
+                appSettings: {
                     churchName: name,
                     serviceName: serviceName,
-                    meetingTime: 'الجمعة من كل أسبوع',
-                    weeklyVerse: '«أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي» (في 4: 13)',
-                    iconUrl: tempRegChurchLogoBase64 || ''
+                    meetingDay: 'الجمعة',
+                    meetingHour24: '18:30',
+                    meetingTime: 'الجمعة من كل أسبوع الساعة 6:30 مساءً',
+                    verse: '«أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي» (في 4: 13)',
+                    servantPin: '2846',
+                    leaderPin: '9999',
+                    currentSessionDate: typeof getCurrentWeekFridayISO === 'function' ? getCurrentWeekFridayISO() : '',
+                    customBgImage: '',
+                    customIconImage: tempRegChurchLogoBase64 || ''
                 },
                 users: [initialLeaderUser],
                 announcements: [],
+                leaderAlerts: [],
                 segments: [],
-                hymns: [],
-                questions: [],
-                chatMessages: []
+                segmentRequests: [],
+                hymnsList: [],
+                quizQuestions: [],
+                secretQuestions: [],
+                passwordResetRequests: [],
+                classes: [],
+                chatThreads: {}
             };
             try {
                 if (db && isCloudConnected) {
@@ -3846,16 +3867,19 @@
                     await db.ref(`churches/${churchId}`).set(initialChurchState);
                 }
                 platformChurchesRegistry[churchId] = record;
+                renderActiveChurchesDirectory();
                 const joinUrl = `${window.location.origin}${window.location.pathname}?church=${encodeURIComponent(code)}`;
-                const resBox = document.getElementById('regChurchResultBox');
                 if (resBox) {
                     resBox.classList.remove('hidden');
                     resBox.innerHTML = `
-                        <p class="text-xs font-black text-emerald-900">🎉 تم تسجيل «${escapeHtml(serviceName)}» بنجاح!</p>
+                        <p class="text-xs font-black text-emerald-900">🎉 تم تسجيل «${escapeHtml(name)} — ${escapeHtml(serviceName)}» وتفعيلها فوراً!</p>
                         <p class="text-[11px] text-slate-700">كود الانضمام الخاص بكنيستك: <code class="bg-white border border-emerald-300 px-2 py-0.5 rounded font-black text-blue-950">${escapeHtml(code)}</code></p>
-                        <p class="text-[10px] text-amber-800 font-bold">⏳ طلبك قيد المراجعة من إدارة المنصة (Super Admin) — بمجرد التفعيل سيعمل الكود والرابط فوراً!</p>
+                        <p class="text-[11px] text-slate-600">سجّل دخولك برقم الموبايل <b>${escapeHtml(leaderPhone)}</b> وكلمة السر التي اخترتها، وتقدر تغيّر الخلفية واللوجو من الإعدادات في أي وقت!</p>
                         <div id="newChurchQrWrap" class="inline-block bg-white p-2 rounded-xl border border-emerald-200"></div>
-                        <div><button type="button" onclick="copyTextWithToast('${escapeHtml(joinUrl)}','تم نسخ رابط انضمام الكنيسة!')" class="bg-blue-950 text-amber-300 text-[11px] font-extrabold px-3 py-1.5 rounded-xl">📋 نسخ رابط الانضمام</button></div>
+                        <div class="flex flex-wrap justify-center gap-2 pt-1">
+                            <button type="button" onclick="switchActiveChurchContext(platformChurchesRegistry['${escapeHtml(churchId)}'], true)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black px-4 py-2 rounded-xl shadow">🚀 ادخل إلى كنيستك الآن</button>
+                            <button type="button" onclick="copyTextWithToast('${escapeHtml(joinUrl)}','تم نسخ رابط انضمام الكنيسة!')" class="bg-blue-950 text-amber-300 text-[11px] font-extrabold px-3 py-2 rounded-xl">📋 نسخ رابط الانضمام</button>
+                        </div>
                     `;
                     const qrWrap = document.getElementById('newChurchQrWrap');
                     if (qrWrap && typeof QRCode !== 'undefined') {
@@ -3863,9 +3887,14 @@
                     }
                 }
                 tempRegChurchLogoBase64 = '';
-                showToast('⛪ تم تسجيل الكنيسة!', `كود كنيستك: ${code} (بانتظار تفعيل Super Admin).`);
+                showToast('⛪ تم تسجيل كنيستك بنجاح!', `اضغط «ادخل إلى كنيستك الآن» لتسجيل الدخول.`);
             } catch (err) {
-                showToast('⚠️ تعذر التسجيل', 'تأكد من الاتصال بالإنترنت وحاول مرة أخرى.');
+                console.error('Register church error:', err);
+                showToast('⚠️ تعذر التسجيل', 'حدث خطأ في الاتصال بقاعدة البيانات، حاول مرة أخرى.');
+                if (resBox) {
+                    resBox.classList.remove('hidden');
+                    resBox.innerHTML = `<p class="text-xs font-bold text-red-700">⚠️ تعذر التسجيل: ${escapeHtml((err && err.message) || 'تأكد من اتصال الإنترنت وقواعد Firebase.')}</p>`;
+                }
             }
         }
 
@@ -3893,6 +3922,20 @@
             renderSuperAdminModalContent();
             renderActiveChurchesDirectory();
             showToast('✅ تم التحديث', newStatus === 'active' ? `تم تفعيل «${rec.serviceName}» بنجاح!` : `تم إيقاف «${rec.serviceName}» مؤقتاً.`);
+        }
+
+        function deleteChurchAsSuperAdmin(churchId) {
+            if (!isSuperAdminUser(currentUser) || churchId === DEFAULT_CHURCH_ID) return;
+            const rec = platformChurchesRegistry[churchId];
+            if (!rec || !confirm(`حذف كنيسة «${rec.name}» وكل بياناتها نهائياً؟`)) return;
+            delete platformChurchesRegistry[churchId];
+            if (db && isCloudConnected) {
+                db.ref(`churchesRegistry/${churchId}`).remove().catch(() => {});
+                db.ref(`churches/${churchId}`).remove().catch(() => {});
+            }
+            renderSuperAdminModalContent();
+            renderActiveChurchesDirectory();
+            showToast('🗑️ تم الحذف', `تم حذف «${rec.name}» من المنصة.`);
         }
 
         function sendPlatformBroadcast() {
@@ -3929,7 +3972,7 @@
             statsEl.innerHTML = `
                 <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3"><span class="text-[10px] text-slate-500 block">إجمالي الكنائس</span><b class="text-lg font-black text-blue-950">${all.length}</b></div>
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3"><span class="text-[10px] text-emerald-700 block">مفعّلة</span><b class="text-lg font-black text-emerald-700">${activeCount}</b></div>
-                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3"><span class="text-[10px] text-amber-800 block">بانتظار الموافقة</span><b class="text-lg font-black text-amber-800">${pendingCount}</b></div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3"><span class="text-[10px] text-amber-800 block">موقوفة / معلّقة</span><b class="text-lg font-black text-amber-800">${pendingCount}</b></div>
             `;
             listEl.innerHTML = all.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).map(c => {
                 const isDefault = c.id === DEFAULT_CHURCH_ID;
@@ -3937,15 +3980,16 @@
                 return `
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div class="min-w-0">
-                        <p class="font-extrabold text-blue-950 truncate">⛪ ${escapeHtml(c.serviceName || c.name)} <span class="text-[10px] px-2 py-0.5 rounded-full ${c.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${c.status === 'active' ? 'مفعّلة' : 'معلّقة'}</span></p>
+                        <p class="font-extrabold text-blue-950 truncate">⛪ ${escapeHtml(c.serviceName || c.name)} <span class="text-[10px] px-2 py-0.5 rounded-full ${c.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${c.status === 'active' ? 'مفعّلة' : 'موقوفة'}</span></p>
                         <p class="text-[10px] text-slate-500">${escapeHtml(c.name || '')} • ${escapeHtml(c.diocese || '')} • أمين الخدمة: ${escapeHtml(c.leaderName || '-')} (${escapeHtml(c.leaderPhone || '-')})</p>
                         <p class="text-[10px] font-bold text-indigo-800">الكود: ${escapeHtml(c.code || '')}</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                         <button type="button" onclick="copyTextWithToast('${escapeHtml(joinUrl)}','تم نسخ رابط الكنيسة')" class="bg-white border border-slate-300 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-lg">🔗 الرابط</button>
                         ${!isDefault ? (c.status !== 'active'
-                            ? `<button type="button" onclick="updateChurchStatusAsSuperAdmin('${escapeHtml(c.id)}','active')" class="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg">✅ قبول وتفعيل</button>`
-                            : `<button type="button" onclick="updateChurchStatusAsSuperAdmin('${escapeHtml(c.id)}','suspended')" class="bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold px-2.5 py-1 rounded-lg">⏸️ إيقاف</button>`) : ''}
+                            ? `<button type="button" onclick="updateChurchStatusAsSuperAdmin('${escapeHtml(c.id)}','active')" class="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg">✅ تفعيل</button>`
+                            : `<button type="button" onclick="updateChurchStatusAsSuperAdmin('${escapeHtml(c.id)}','suspended')" class="bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold px-2.5 py-1 rounded-lg">⏸️ إيقاف</button>`) +
+                            `<button type="button" onclick="deleteChurchAsSuperAdmin('${escapeHtml(c.id)}')" class="bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold px-2 py-1 rounded-lg">🗑️</button>` : ''}
                     </div>
                 </div>`;
             }).join('');
@@ -5197,8 +5241,8 @@
         function normalizeState(raw) {
             const safe = raw || {};
             safe.appSettings = Object.assign({
-                churchName: 'كنيسة السيدة العذراء مريم بمدينة النور',
-                serviceName: 'خدمة ثانوي بنين (أسرة البطاركة)',
+                churchName: 'منصة خدمة مدارس الأحد',
+                serviceName: 'خدمة مدارس الأحد',
                 meetingDay: 'الجمعة',
                 meetingHour24: '',
                 meetingTime: 'الجمعة من كل أسبوع الساعة 6:30 مساءً',
@@ -5407,8 +5451,8 @@
 
         let state = normalizeState({
             appSettings: {
-                churchName: 'كنيسة السيدة العذراء مريم بمدينة النور',
-                serviceName: 'خدمة ثانوي بنين (أسرة البطاركة)',
+                churchName: 'منصة خدمة مدارس الأحد',
+                serviceName: 'خدمة مدارس الأحد',
                 meetingDay: 'الجمعة',
                 meetingHour24: '18:30',
                 meetingTime: 'الجمعة من كل أسبوع الساعة 6:30 مساءً',
@@ -5421,57 +5465,23 @@
             },
             users: [
                 {
-                    id: 'u_youth_1',
-                    name: 'مينا جرجس صموئيل',
-                    phone: '01200000001',
-                    password: '123',
-                    role: 'youth',
-                    grade: 'تانية ثانوي',
-                    father: 'أبونا أنطونيوس',
-                    address: 'مدينة النور - شارع الكنيسة',
-                    birthdate: getTodayDateStr(),
-                    anonCode: 'كود سري #402',
-                    present: true,
-                    attendanceDates: [getTodayDateStr()],
-                    tayoBalance: 50,
-                    tayoHistory: [
-                        { id: 't1', points: 20, reason: 'التناول من الأسرار المقدسة', by: 'أ. كيرلس فوزي', date: 'الجمعة 8:00 ص' }
-                    ]
-                },
-                {
-                    id: 'u_servant_1',
-                    name: 'أ. كيرلس فوزي',
-                    phone: '01000000001',
-                    password: '123',
-                    role: 'servant',
-                    meetingStatus: 'حاضر',
-                    meetingExcuse: '',
-                    visitationDone: true,
-                    visitationNotes: 'تم افتقاد 6 مخدومين هذا الأسبوع',
-                    prepFiles: []
-                },
-                {
-                    id: 'u_leader_1',
-                    name: 'أ. أمين الخدمة',
+                    id: 'u_super_admin',
+                    name: 'kerollous fawzy',
                     phone: '01100000001',
                     password: '123',
-                    role: 'leader'
+                    hasLogin: true,
+                    role: 'leader',
+                    stage: 'كل المراحل',
+                    tayoBalance: 0,
+                    tayoPoints: 0
                 }
             ],
-            announcements: [
-                { id: '1', tag: 'الاجتماع', title: 'موضوع اجتماع أسرة البطاركة القادم: "كيف أنتصر على حروب الفكر؟"', body: 'مستنيينكم كلكم في الميعاد!', image: '', time: 'منذ ساعتين' }
-            ],
+            announcements: [],
             leaderAlerts: [],
-            segments: [
-                { id: '1', title: 'فقرة التسبيح والترانيم', time: '6:30 م', desc: 'مطلوب شباب للترنيم أو العزف.' }
-            ],
+            segments: [],
             segmentRequests: [],
-            hymnsList: [
-                { id: '1', title: 'أمسك يارب إيدي', category: 'ترانيم روحية', lyrics: 'أمسك يارب إيدي زي بطرس زمان..' }
-            ],
-            quizQuestions: [
-                { id: '1', question: 'من هو النبي الذي ابتلعه الحوت لمدة ثلاثة أيام؟', options: ['إيليا النبي', 'يونان النبي', 'دانيال النبي'], correct: 1, ref: 'سفر يونان 1: 17' }
-            ],
+            hymnsList: [],
+            quizQuestions: [],
             secretQuestions: [],
             passwordResetRequests: [],
             classes: [],
@@ -6093,25 +6103,39 @@
             return Promise.resolve(true);
         }
 
-        // ================= BRANDING (خلفية الكنيسة وأيقونة الأسرة) =================
+        // ================= BRANDING (خلفية الكنيسة وأيقونة الخدمة - قابلة للتخصيص لكل كنيسة) =================
+        const UNIVERSAL_CHURCH_BG_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='25%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23234b9a' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%2308142b' stop-opacity='0.95'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23e0ad48' stroke-opacity='0.14'%3E%3Cpath d='M100 400V180a200 200 0 0 1 400 0v220' stroke-width='2'/%3E%3Cpath d='M160 400V210a140 140 0 0 1 280 0v190' stroke-width='1.5'/%3E%3Cpath d='M300 70v170M235 135h130' stroke-width='4' stroke-opacity='0.22'/%3E%3Ccircle cx='300' cy='135' r='44' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3C/g%3E%3C/svg%3E")`;
+
         function applyBrandVisuals() {
-            const bgSrc = state.appSettings.customBgImage || 'church-bg.jpg';
-            const iconSrc = state.appSettings.customIconImage || 'family-icon.jpg';
+            const customBg = (state.appSettings && state.appSettings.customBgImage) || '';
+            const customIcon = (state.appSettings && state.appSettings.customIconImage) || '';
 
-            document.documentElement.style.setProperty('--church-bg-url', `url('${bgSrc}')`);
+            document.documentElement.style.setProperty('--church-bg-url', customBg ? `url('${customBg}')` : UNIVERSAL_CHURCH_BG_SVG);
 
-            ['authIconImg', 'headerIconImg', 'sidebarIconImg'].forEach(imgId => {
+            const iconPairs = [
+                ['authIconImg', 'authIconFallback'],
+                ['headerIconImg', 'headerIconFallback'],
+                ['sidebarIconImg', 'sidebarIconFallback']
+            ];
+            iconPairs.forEach(([imgId, fbId]) => {
                 const el = document.getElementById(imgId);
-                if (el && el.getAttribute('src') !== iconSrc) {
-                    el.setAttribute('src', iconSrc);
+                const fb = document.getElementById(fbId);
+                if (!el) return;
+                if (customIcon) {
+                    if (el.getAttribute('src') !== customIcon) el.setAttribute('src', customIcon);
+                    el.classList.remove('hidden');
+                    if (fb) fb.classList.add('hidden');
+                } else {
+                    el.classList.add('hidden');
+                    if (fb) fb.classList.remove('hidden');
                 }
             });
 
             const fav = document.getElementById('appFavicon');
             const apple = document.getElementById('appAppleIcon');
-            if (state.appSettings.customIconImage) {
-                if (fav) fav.href = state.appSettings.customIconImage;
-                if (apple) apple.href = state.appSettings.customIconImage;
+            if (customIcon) {
+                if (fav) fav.href = customIcon;
+                if (apple) apple.href = customIcon;
             }
         }
 
@@ -6388,7 +6412,7 @@
                     prepFiles: [],
                     tayoBalance: regSelectedRole === 'youth' ? 10 : 0,
                     tayoHistory: regSelectedRole === 'youth' ? [
-                        { id: 't_' + Date.now(), points: 10, reason: 'هدية الانضمام لأسرة البطاركة', by: 'نظام الخدمة', date: now }
+                        { id: 't_' + Date.now(), points: 10, reason: 'هدية الانضمام لخدمة مدارس الأحد', by: 'نظام الخدمة', date: now }
                     ] : []
                 };
 
@@ -6412,7 +6436,7 @@
                 clearRegServantAvatar();
                 clearDrafts(['regName', 'regPhone', 'regBirthdate', 'regFather', 'regAddress'], { keepValue: false });
                 completeLogin(newUser);
-                showToast('🎉 أهلاً بك في أسرة البطاركة', 'تم إنشاء حسابك وحفظه بنجاح!');
+                showToast('🎉 أهلاً بك في خدمة مدارس الأحد', 'تم إنشاء حسابك وحفظه بنجاح!');
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -6839,7 +6863,7 @@
             youth.bdayGreetedOn = formatLocalDateISO(new Date());
             const now = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
             const title = `🎂 تهنئة عيد ميلاد خاصة لـ ${youth.name}!`;
-            const body = `أسرة البطاركة وخادمك (${currentUser.name}) يهنئونك بعيد ميلادك السعيد! كل سنة وأنت في حضن المسيح ❤️`;
+            const body = `خدمة مدارس الأحد وخادمك (${currentUser.name}) يهنئونك بعيد ميلادك السعيد! كل سنة وأنت في حضن المسيح ❤️`;
             state.announcements = ensureArray(state.announcements);
             state.announcements.unshift({
                 id: String(Date.now()),
@@ -6850,7 +6874,7 @@
                 image: '',
                 time: now
             });
-            awardTayoQuick(youthId, 25, 'هدية عيد ميلادك من أسرة البطاركة 🎂');
+            awardTayoQuick(youthId, 25, 'هدية عيد ميلادك من خدمة مدارس الأحد 🎂');
             checkBirthdays();
             showToast('🎂 تم إرسال التهنئة!', `تم نشر تهنئة مباشرة وإضافة +25 طايو لـ ${youth.name}`);
         }
@@ -11201,7 +11225,7 @@
         function exportClassReportExcel() {
             const data = computeClassReportData();
             const summaryRows = [
-                ['تقرير الفصل الشامل - أسرة البطاركة'],
+                ['تقرير الفصل الشامل - خدمة مدارس الأحد'],
                 ['الفترة', data.win.label],
                 ['الفصل', formatStageAsClass(data.stageFilter)],
                 ['إجمالي المخدومين', data.count],
@@ -11704,7 +11728,7 @@
                 rec.poll = { choice: Number(choiceIdx) };
             }, Number(choiceIdx));
             if (!already) {
-                showToast('📊 تم تسجيل رأيك! (+10 ⚡)', 'شكراً لمشاركتك في تصويت أسرة البطاركة اليوم.');
+                showToast('📊 تم تسجيل رأيك! (+10 ⚡)', 'شكراً لمشاركتك في تصويت خدمة مدارس الأحد اليوم.');
             } else {
                 showToast('📊 تم تحديث اختيارك', 'تم تحديث صوتك في تصويت اليوم.');
             }
@@ -12984,7 +13008,7 @@
             const roleLabel = getRoleArabicLabel(targetUser.role, targetUser);
             const subLabel = targetUser.role === 'youth'
                 ? formatStageAsClass(targetUser.grade)
-                : (isAdminNamedUser(targetUser) ? 'ADMIN • أسرة البطاركة' : (targetUser.stage || 'أسرة البطاركة'));
+                : (isAdminNamedUser(targetUser) ? 'ADMIN • خدمة مدارس الأحد' : (targetUser.stage || 'خدمة مدارس الأحد'));
 
             let relationActionHtml = '';
             if (!isOwn && currentUser) {
@@ -13395,7 +13419,7 @@
             Notification.requestPermission().then(perm => {
                 updatePushNotifStatusUI();
                 if (perm === 'granted') {
-                    sendAppPushNotification('⛪ تم تفعيل إشعارات أسرة البطاركة!', 'ستصلك تنبيهات الإعلانات الجديدة وتذكير الاجتماع والردود تلقائياً.', 'push-enabled');
+                    sendAppPushNotification('⛪ تم تفعيل إشعارات خدمة مدارس الأحد!', 'ستصلك تنبيهات الإعلانات الجديدة وتذكير الاجتماع والردود تلقائياً.', 'push-enabled');
                     showToast('🔔 تم التفعيل بنجاح', 'ستصلك إشعارات الموبايل والتذكير بالاجتماع تلقائياً.');
                 } else {
                     showToast('⚠️ لم يتم التفعيل', 'يمكنك السماح بالإشعارات من إعدادات المتصفح في أي وقت.');
@@ -13433,9 +13457,9 @@
                 if (localStorage.getItem(seenKey)) return;
                 localStorage.setItem(seenKey, '1');
                 const msg = day === 4
-                    ? 'غداً اجتماع أسرة البطاركة! جهّز كارت QR الخاص بك للحضور السريع ⛪'
-                    : 'اليوم اجتماع أسرة البطاركة! مستنيينك بفرح في الكنيسة ⛪';
-                sendAppPushNotification('⛪ تذكير باجتماع أسرة البطاركة', msg, 'meeting-reminder-' + todayKey);
+                    ? 'غداً اجتماع خدمة مدارس الأحد! جهّز كارت QR الخاص بك للحضور السريع ⛪'
+                    : 'اليوم اجتماع خدمة مدارس الأحد! مستنيينك بفرح في الكنيسة ⛪';
+                sendAppPushNotification('⛪ تذكير باجتماع خدمة مدارس الأحد', msg, 'meeting-reminder-' + todayKey);
             } catch (e) {}
         }
 
@@ -13468,14 +13492,14 @@
             { icon: '🌱', title: 'عضو جديد في الأسرة' },
             { icon: '🥉', title: 'تلميذ أمين' },
             { icon: '🥈', title: 'بطل مثابر' },
-            { icon: '🥇', title: 'فارس البطاركة' },
+            { icon: '🥇', title: 'فارس مدارس الأحد' },
             { icon: '🛡️', title: 'حارس الإيمان' },
             { icon: '⭐', title: 'نجم الأسرة الذهبي' },
             { icon: '🔥', title: 'شعلة الخدمة' },
             { icon: '👑', title: 'عمود في الكنيسة' },
             { icon: '🦅', title: 'نسر الروحانية' },
-            { icon: '💎', title: 'سفير البطاركة' },
-            { icon: '🏆', title: 'أسطورة أسرة البطاركة' }
+            { icon: '💎', title: 'سفير مدارس الأحد' },
+            { icon: '🏆', title: 'أسطورة خدمة مدارس الأحد' }
         ];
 
         function getAutoRankInfoForPoints(totalPoints) {
@@ -13960,7 +13984,7 @@
             ['newTripTitle', 'newTripLocation', 'newTripPrice', 'newTripMaxSeats', 'newTripNotes'].forEach(id => {
                 const el = document.getElementById(id); if (el) el.value = '';
             });
-            sendAppPushNotification('🚌 رحلة جديدة من أسرة البطاركة!', `${title} — افتح التطبيق لحجز مكانك الآن.`, 'trip-' + tripId);
+            sendAppPushNotification('🚌 رحلة جديدة من خدمة مدارس الأحد!', `${title} — افتح التطبيق لحجز مكانك الآن.`, 'trip-' + tripId);
             showToast('🚌 تم نشر الرحلة', `تم فتح باب الحجز لـ «${title}».`);
         }
 
@@ -14587,7 +14611,7 @@
             XLSX.utils.book_append_sheet(wb, ws1, 'نسب_حضور_الفصول');
             XLSX.utils.book_append_sheet(wb, ws2, 'المتغيبين_3_جمع');
             XLSX.utils.book_append_sheet(wb, ws3, 'الأكثر_تفاعلا');
-            XLSX.writeFile(wb, `التقرير_الشهري_أسرة_البطاركة_${getDailyDateKey()}.xlsx`);
+            XLSX.writeFile(wb, `التقرير_الشهري_أسرة_مدارس الأحد_${getDailyDateKey()}.xlsx`);
             showToast('📥 تم التحميل', 'تم تصدير التقرير الشهري الشامل بصيغة Excel.');
         }
 
@@ -14598,10 +14622,10 @@
                 showToast('⚠️ النوافذ المنبثقة محظورة', 'اسمح بفتح نافذة الطباعة لحفظ التقرير كـ PDF.');
                 return;
             }
-            const htmlDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>التقرير الشهري - أسرة البطاركة</title>
+            const htmlDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>التقرير الشهري - خدمة مدارس الأحد</title>
                 <style>body{font-family:Cairo,Arial,sans-serif;padding:24px;color:#0f1e36}h1,h2{color:#132c5e}table{width:100%;border-collapse:collapse;margin:12px 0 24px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:right;font-size:13px}th{background:#f1f5f9}</style>
                 </head><body>
-                <h1>⛪ التقرير الشهري الشامل — أسرة البطاركة</h1>
+                <h1>⛪ التقرير الشهري الشامل — خدمة مدارس الأحد</h1>
                 <p>تاريخ التقرير: ${escapeHtml(getDailyDateKey())} • آخر ${rep.monthDates.length} اجتماعات</p>
                 <h2>1. نسب حضور الفصول</h2>
                 <table><thead><tr><th>الفصل</th><th>عدد المخدومين</th><th>نسبة الحضور</th></tr></thead><tbody>
@@ -14715,7 +14739,7 @@
 
         async function triggerPwaInstall() {
             if (isAppInstalledStandalone()) {
-                showToast('✅ التطبيق مثبت بالفعل', 'أنت تستخدم النسخة المثبتة من تطبيق أسرة البطاركة.');
+                showToast('✅ التطبيق مثبت بالفعل', 'أنت تستخدم النسخة المثبتة من تطبيق خدمة مدارس الأحد.');
                 return;
             }
             if (deferredInstallPrompt) {
@@ -14723,7 +14747,7 @@
                 const choice = await deferredInstallPrompt.userChoice;
                 deferredInstallPrompt = null;
                 if (choice && choice.outcome === 'accepted') {
-                    showToast('🎉 تم تثبيت التطبيق!', 'ستجد أيقونة أسرة البطاركة الآن على شاشتك الرئيسية.');
+                    showToast('🎉 تم تثبيت التطبيق!', 'ستجد أيقونة خدمة مدارس الأحد الآن على شاشتك الرئيسية.');
                     updateInstallButtonsVisibility();
                 }
             } else {
@@ -14743,7 +14767,7 @@
             window.addEventListener('appinstalled', () => {
                 deferredInstallPrompt = null;
                 updateInstallButtonsVisibility();
-                showToast('🎉 تم تثبيت التطبيق بنجاح!', 'يمكنك فتح أسرة البطاركة مباشرة من الشاشة الرئيسية.');
+                showToast('🎉 تم تثبيت التطبيق بنجاح!', 'يمكنك فتح خدمة مدارس الأحد مباشرة من الشاشة الرئيسية.');
             });
 
             if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

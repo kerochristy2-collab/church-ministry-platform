@@ -5,12 +5,12 @@
  * - طلبات Firebase مبتتكاشش خالص؛ المزامنة بتتعمل من الصفحة نفسها (التعديلات المعلّقة بتترفع لما النت يرجع).
  */
 const CACHE_PREFIX = 'church-platform-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const SCOPE = self.registration.scope;
 const PAGE_URL = new URL('index.html', SCOPE).href;
 const PAGE_NETWORK_TIMEOUT_MS = 4000;
 
-const APP_FILES = ['index.html', 'manifest.json', 'icon-192.png', 'family-icon.jpg', 'church-bg.jpg'];
+const APP_FILES = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 const CDN_FILES = [
   'https://cdn.tailwindcss.com',
   'https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js',
