@@ -5,7 +5,7 @@
  * - طلبات Firebase مبتتكاشش خالص؛ المزامنة بتتعمل من الصفحة نفسها (التعديلات المعلّقة بتترفع لما النت يرجع).
  */
 const CACHE_PREFIX = 'church-platform-';
-const CACHE_NAME = CACHE_PREFIX + 'v4';
+const CACHE_NAME = CACHE_PREFIX + 'v5';
 const SCOPE = self.registration.scope;
 const PAGE_URL = new URL('index.html', SCOPE).href;
 const PAGE_NETWORK_TIMEOUT_MS = 4000;

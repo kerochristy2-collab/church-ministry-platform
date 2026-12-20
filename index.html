@@ -3537,7 +3537,13 @@
 
     <script>
         const firebaseConfig = {
-            databaseURL: "https://thanawy-app-5bee0-default-rtdb.firebaseio.com/"
+            apiKey: "AIzaSyCsHm3vd_zFDCvu6epeFNxDSxb-hD33bfc",
+            authDomain: "sunday-school-platform-c2eb6.firebaseapp.com",
+            databaseURL: "https://sunday-school-platform-c2eb6-default-rtdb.firebaseio.com",
+            projectId: "sunday-school-platform-c2eb6",
+            storageBucket: "sunday-school-platform-c2eb6.firebasestorage.app",
+            messagingSenderId: "333372008764",
+            appId: "1:333372008764:web:1dc65c1498ed990da4d639"
         };
 
         let db = null;
@@ -5885,28 +5891,25 @@
                     firebase.initializeApp(firebaseConfig);
                     db = firebase.database();
                     isCloudConnected = true;
-                    initMultiTenantPlatformListeners();
-                    // تفعيل Firebase Auth (Anonymous) بصمت للتوافق مع قواعد الأمان (Security Rules) المجانية
-                    try {
-                        if (typeof firebase.auth === 'function') {
-                            firebase.auth().signInAnonymously().catch(authErr => {
-                                console.info('Firebase Anonymous Auth not enabled yet (using current rules):', authErr && authErr.code);
-                            });
-                        }
-                    } catch (authEx) {}
                     badge.innerHTML = navigator.onLine
-                        ? '⏳ جاري تحميل البيانات من السحابة...'
+                        ? '⏳ جاري الاتصال بالسحابة...'
                         : '🟠 وضع أوفلاين (تسجيل الحضور يعمل محلياً وسيتم رفعه فور عودة النت)';
 
-                    db.ref('.info/connected').on('value', (connSnap) => {
-                        isFirebaseOnline = Boolean(connSnap.val());
-                        updateAttendanceSyncUI();
-                        if (isFirebaseOnline) {
-                            scheduleAttendanceQueueSync(150);
-                        }
-                    });
+                    let cloudListenersAttached = false;
+                    const startRealtimeListeners = () => {
+                        if (cloudListenersAttached) return;
+                        cloudListenersAttached = true;
+                        initMultiTenantPlatformListeners();
 
-                    db.ref(getActiveChurchDbRoot()).on('value', (snap) => {
+                        db.ref('.info/connected').on('value', (connSnap) => {
+                            isFirebaseOnline = Boolean(connSnap.val());
+                            updateAttendanceSyncUI();
+                            if (isFirebaseOnline) {
+                                scheduleAttendanceQueueSync(150);
+                            }
+                        });
+
+                        db.ref(getActiveChurchDbRoot()).on('value', (snap) => {
                         const cloudData = snap.val();
                         isCloudDataLoaded = true;
                         if (navigator.onLine) isFirebaseOnline = true;
@@ -5944,10 +5947,25 @@
                             if (!currentUser) tryRestoreSavedSession();
                         }
                         updateAttendanceSyncUI();
-                    }, (err) => {
-                        console.error('Firebase read error:', err);
-                        badge.innerHTML = '🔴 تعذر قراءة البيانات: ' + (err && err.code ? err.code : 'راجع صلاحيات Firebase');
-                    });
+                        }, (err) => {
+                            console.error('Firebase read error:', err);
+                            badge.innerHTML = '🔴 تعذر قراءة البيانات: ' + (err && err.code ? err.code : 'راجع صلاحيات Firebase');
+                        });
+                    };
+
+                    if (typeof firebase.auth === 'function') {
+                        const fallbackTimer = setTimeout(startRealtimeListeners, 2500);
+                        firebase.auth().signInAnonymously()
+                            .catch(authErr => {
+                                console.info('Firebase Anonymous Auth note:', authErr && authErr.code);
+                            })
+                            .finally(() => {
+                                clearTimeout(fallbackTimer);
+                                startRealtimeListeners();
+                            });
+                    } else {
+                        startRealtimeListeners();
+                    }
                 } catch (e) {
                     badge.innerHTML = '🔴 خطأ في الاتصال بقاعدة البيانات';
                 }
