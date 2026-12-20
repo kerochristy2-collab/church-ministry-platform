@@ -1328,31 +1328,74 @@
                     </div>
                 </div>
 
-                <!-- لوحة تحكم إدارة المنصة العليا (Super Admin - لإدارتك فقط) -->
+                <!-- لوحة تحكم إدارة المنصة العليا (Super Admin - كامل الصلاحيات) -->
                 <div id="superAdminModal" class="hidden fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-                    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 space-y-4 shadow-2xl border-2 border-amber-400 my-auto max-h-[90vh] overflow-y-auto">
+                    <div class="bg-white rounded-3xl max-w-3xl w-full p-5 space-y-4 shadow-2xl border-2 border-amber-400 my-auto max-h-[92vh] overflow-y-auto">
                         <div class="flex items-center justify-between gap-2 border-b border-amber-100 pb-3">
                             <div>
                                 <h3 class="font-black text-base text-blue-950">👑 لوحة تحكم المنصة العليا (Super Admin)</h3>
-                                <p class="text-[11px] text-slate-500">قبول وتفعيل الكنائس الجديدة، متابعة الإحصائيات العامة، وإرسال تحديثات لكل الكنائس</p>
+                                <p class="text-[11px] text-slate-500">صلاحيات كاملة: إدارة وحذف الكنائس، تقارير الاستهلاك والاستخدام، وتعديل كلمة السر</p>
                             </div>
                             <button type="button" onclick="closeSuperAdminModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-700 font-black">✕</button>
                         </div>
 
-                        <div id="superAdminStatsGrid" class="grid grid-cols-3 gap-2.5 text-center"></div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button id="saTabBtnChurches" type="button" onclick="switchSuperAdminTab('churches')" class="coptic-gradient text-white text-xs font-extrabold py-2.5 rounded-xl shadow">⛪ إدارة الكنائس</button>
+                            <button id="saTabBtnReports" type="button" onclick="switchSuperAdminTab('reports')" class="bg-slate-100 text-slate-700 border border-slate-200 text-xs font-extrabold py-2.5 rounded-xl">📊 تقارير الاستهلاك</button>
+                            <button id="saTabBtnSecurity" type="button" onclick="switchSuperAdminTab('security')" class="bg-slate-100 text-slate-700 border border-slate-200 text-xs font-extrabold py-2.5 rounded-xl">🔐 كلمة السر</button>
+                        </div>
 
-                        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 space-y-2">
-                            <h4 class="text-xs font-extrabold text-indigo-950">📢 إرسال إشعار / تحديث عام لكل الكنائس على المنصة</h4>
-                            <div class="flex flex-wrap gap-2">
-                                <input id="platformBroadcastInput" type="text" maxlength="250" placeholder="اكتب رسالة أو تحديث يظهر في أعلى التطبيق لكل الكنائس..." class="app-input flex-1 min-w-[200px] text-xs p-2.5 rounded-xl">
-                                <button type="button" onclick="sendPlatformBroadcast()" class="bg-indigo-900 hover:bg-indigo-950 text-amber-300 text-xs font-extrabold px-4 py-2.5 rounded-xl shrink-0">إرسال للجميع</button>
-                                <button type="button" onclick="clearPlatformBroadcast()" class="bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 text-xs font-bold px-3 py-2.5 rounded-xl shrink-0">إخفاء</button>
+                        <!-- تبويب 1: إدارة الكنائس والإشعار العام -->
+                        <div id="saPanelChurches" class="space-y-4">
+                            <div id="superAdminStatsGrid" class="grid grid-cols-3 gap-2.5 text-center"></div>
+
+                            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 space-y-2">
+                                <h4 class="text-xs font-extrabold text-indigo-950">📢 إرسال إشعار / تحديث عام لكل الكنائس على المنصة</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <input id="platformBroadcastInput" type="text" maxlength="250" placeholder="اكتب رسالة أو تحديث يظهر في أعلى التطبيق لكل الكنائس..." class="app-input flex-1 min-w-[200px] text-xs p-2.5 rounded-xl">
+                                    <button type="button" onclick="sendPlatformBroadcast()" class="bg-indigo-900 hover:bg-indigo-950 text-amber-300 text-xs font-extrabold px-4 py-2.5 rounded-xl shrink-0">إرسال للجميع</button>
+                                    <button type="button" onclick="clearPlatformBroadcast()" class="bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 text-xs font-bold px-3 py-2.5 rounded-xl shrink-0">إخفاء</button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-extrabold text-blue-950">⛪ الكنائس والخدمات المسجلة على المنصة (تفعيل • إيقاف • دخول • حذف)</h4>
+                                <div id="superAdminChurchesList" class="space-y-2 max-h-72 overflow-y-auto"></div>
                             </div>
                         </div>
 
-                        <div class="space-y-2">
-                            <h4 class="text-xs font-extrabold text-blue-950">⛪ الكنائس والخدمات المسجلة على المنصة</h4>
-                            <div id="superAdminChurchesList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+                        <!-- تبويب 2: تقارير استهلاك الكنائس واستخدام البرنامج -->
+                        <div id="saPanelReports" class="hidden space-y-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-xs font-extrabold text-blue-950">📊 تقرير استهلاك المساحة ونشاط كل كنيسة على المنصة</h4>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="loadSuperAdminUsageReports()" class="bg-blue-950 text-amber-300 text-[11px] font-extrabold px-3 py-1.5 rounded-xl">🔄 تحديث الآن</button>
+                                    <button type="button" onclick="exportSuperAdminUsageExcel()" class="bg-emerald-700 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl">📥 تحميل Excel</button>
+                                </div>
+                            </div>
+                            <div id="saUsageSummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+                            <div id="saStorageBarBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5"></div>
+                            <div id="saUsageChurchesTable" class="space-y-2 max-h-72 overflow-y-auto"></div>
+                        </div>
+
+                        <!-- تبويب 3: تعديل رقم الموبايل وكلمة سر أدمن المنصة -->
+                        <div id="saPanelSecurity" class="hidden space-y-3">
+                            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-3">
+                                <div>
+                                    <h4 class="text-xs font-extrabold text-blue-950">🔐 تعديل بيانات الدخول الخاصة بأدمن المنصة (Super Admin)</h4>
+                                    <p class="text-[11px] text-slate-600 mt-0.5">يمكنك تغيير رقم موبايلك وكلمة السر الخاصة بحساب الإدارة في أي وقت.</p>
+                                </div>
+                                <div class="space-y-2">
+                                    <input id="saAdminPhoneInput" type="tel" placeholder="رقم موبايل أدمن المنصة" class="app-input phone-input w-full text-xs p-2.5 rounded-xl">
+                                    <input id="saAdminCurrentPass" type="password" placeholder="كلمة السر الحالية" class="app-input w-full text-xs p-2.5 rounded-xl">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <input id="saAdminNewPass" type="password" placeholder="كلمة السر الجديدة (4 أحرف فأكثر)" class="app-input text-xs p-2.5 rounded-xl">
+                                        <input id="saAdminConfirmPass" type="password" placeholder="تأكيد كلمة السر الجديدة" class="app-input text-xs p-2.5 rounded-xl">
+                                    </div>
+                                </div>
+                                <p id="saSecurityMsg" class="hidden text-xs font-bold rounded-xl px-3 py-2"></p>
+                                <button type="button" onclick="changeSuperAdminCredentials()" class="coptic-gradient text-white text-xs font-black px-5 py-2.5 rounded-xl shadow">💾 حفظ بيانات الدخول الجديدة</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -3906,17 +3949,40 @@
             }
         }
 
-        function openSuperAdminModal() {
+        let superAdminUsageCache = [];
+
+        function openSuperAdminModal(defaultTab) {
             if (!isSuperAdminUser(currentUser)) return;
             const modal = document.getElementById('superAdminModal');
             if (!modal) return;
             modal.classList.remove('hidden');
+            switchSuperAdminTab(defaultTab || 'churches');
             renderSuperAdminModalContent();
+            const phoneInp = document.getElementById('saAdminPhoneInput');
+            if (phoneInp && currentUser) phoneInp.value = currentUser.phone || '';
         }
 
         function closeSuperAdminModal() {
             const modal = document.getElementById('superAdminModal');
             if (modal) modal.classList.add('hidden');
+        }
+
+        function switchSuperAdminTab(tab) {
+            const tabs = [
+                { key: 'churches', panel: 'saPanelChurches', btn: 'saTabBtnChurches' },
+                { key: 'reports', panel: 'saPanelReports', btn: 'saTabBtnReports' },
+                { key: 'security', panel: 'saPanelSecurity', btn: 'saTabBtnSecurity' }
+            ];
+            tabs.forEach(t => {
+                const active = t.key === tab;
+                const p = document.getElementById(t.panel);
+                const b = document.getElementById(t.btn);
+                if (p) p.classList.toggle('hidden', !active);
+                if (b) b.className = active
+                    ? 'coptic-gradient text-white text-xs font-extrabold py-2.5 rounded-xl shadow'
+                    : 'bg-slate-100 text-slate-700 border border-slate-200 text-xs font-extrabold py-2.5 rounded-xl';
+            });
+            if (tab === 'reports') loadSuperAdminUsageReports();
         }
 
         function updateChurchStatusAsSuperAdmin(churchId, newStatus) {
@@ -3935,7 +4001,7 @@
         function deleteChurchAsSuperAdmin(churchId) {
             if (!isSuperAdminUser(currentUser) || churchId === DEFAULT_CHURCH_ID) return;
             const rec = platformChurchesRegistry[churchId];
-            if (!rec || !confirm(`حذف كنيسة «${rec.name}» وكل بياناتها نهائياً؟`)) return;
+            if (!rec || !confirm(`حذف كنيسة «${rec.name}» وكل بياناتها (المستخدمين، الحضور، الإعلانات، الرحلات) نهائياً؟`)) return;
             delete platformChurchesRegistry[churchId];
             if (db && isCloudConnected) {
                 db.ref(`churchesRegistry/${churchId}`).remove().catch(() => {});
@@ -3943,7 +4009,7 @@
             }
             renderSuperAdminModalContent();
             renderActiveChurchesDirectory();
-            showToast('🗑️ تم الحذف', `تم حذف «${rec.name}» من المنصة.`);
+            showToast('🗑️ تم الحذف النهائي', `تم حذف «${rec.name}» وكل بياناتها من المنصة.`);
         }
 
         function sendPlatformBroadcast() {
@@ -3970,6 +4036,158 @@
             showToast('✓ تم الإخفاء', 'تم إزالة الإشعار العام.');
         }
 
+        async function loadSuperAdminUsageReports() {
+            if (!isSuperAdminUser(currentUser)) return;
+            const cardsEl = document.getElementById('saUsageSummaryCards');
+            const barEl = document.getElementById('saStorageBarBox');
+            const tableEl = document.getElementById('saUsageChurchesTable');
+            if (!cardsEl || !barEl || !tableEl) return;
+            tableEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">⏳ جاري حساب استهلاك ونشاط جميع الكنائس...</p>';
+
+            const allChurches = Object.values(platformChurchesRegistry).filter(c => c && c.id);
+            const rows = [];
+            for (const c of allChurches) {
+                const rootPath = c.id === DEFAULT_CHURCH_ID ? 'sundaySchoolPlatformV1' : `churches/${c.id}`;
+                let data = null;
+                try {
+                    if (db && isCloudConnected) {
+                        const snap = await db.ref(rootPath).once('value');
+                        data = snap.val();
+                    } else if (c.id === activeChurchId) {
+                        data = state;
+                    }
+                } catch (e) {}
+                const rawStr = data ? JSON.stringify(data) : '';
+                const bytes = rawStr ? new Blob([rawStr]).size : 0;
+                const kb = Math.round((bytes / 1024) * 10) / 10;
+                const usersArr = data && data.users ? (Array.isArray(data.users) ? data.users : Object.values(data.users)) : [];
+                const youthCount = usersArr.filter(u => u && u.role === 'youth').length;
+                const staffCount = usersArr.filter(u => u && u.role !== 'youth').length;
+                const sessionsCount = data && data.attendanceLedger ? Object.keys(data.attendanceLedger).length : 0;
+                const annCount = data && data.announcements ? (Array.isArray(data.announcements) ? data.announcements.length : Object.keys(data.announcements).length) : 0;
+                const tripsCount = data && data.trips ? Object.keys(data.trips).length : 0;
+                rows.push({
+                    id: c.id,
+                    name: c.name || '',
+                    serviceName: c.serviceName || '',
+                    code: c.code || '',
+                    status: c.status === 'active' ? 'مفعّلة' : 'موقوفة',
+                    totalUsers: usersArr.length,
+                    youthCount,
+                    staffCount,
+                    sessionsCount,
+                    annCount,
+                    tripsCount,
+                    kb
+                });
+            }
+
+            rows.sort((a, b) => b.kb - a.kb);
+            superAdminUsageCache = rows;
+
+            const totalUsers = rows.reduce((s, r) => s + r.totalUsers, 0);
+            const totalSessions = rows.reduce((s, r) => s + r.sessionsCount, 0);
+            const totalTrips = rows.reduce((s, r) => s + r.tripsCount, 0);
+            const totalKb = Math.round(rows.reduce((s, r) => s + r.kb, 0) * 10) / 10;
+            const totalMb = (totalKb / 1024).toFixed(2);
+            const sparkQuotaPct = Math.min(100, Number(((totalKb / (1024 * 1024)) * 100).toFixed(3)));
+
+            cardsEl.innerHTML = `
+                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-2.5"><span class="text-[10px] text-slate-500 block">الكنائس</span><b class="text-base font-black text-blue-950">${rows.length}</b></div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5"><span class="text-[10px] text-emerald-700 block">إجمالي المستخدمين</span><b class="text-base font-black text-emerald-700">${totalUsers}</b></div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5"><span class="text-[10px] text-amber-800 block">اجتماعات حضور</span><b class="text-base font-black text-amber-800">${totalSessions}</b></div>
+                <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-2.5"><span class="text-[10px] text-indigo-800 block">حجم البيانات</span><b class="text-base font-black text-indigo-900">${totalKb > 1024 ? totalMb + ' MB' : totalKb + ' KB'}</b></div>
+            `;
+
+            barEl.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-extrabold text-blue-950">
+                    <span>💾 استهلاك باقة Firebase Spark المجانية (الحد الأقصى 1 GB)</span>
+                    <span class="text-emerald-700">${totalMb} MB / 1024 MB (${sparkQuotaPct}%)</span>
+                </div>
+                <div class="h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-l from-emerald-500 to-blue-600 rounded-full" style="width:${Math.max(1, sparkQuotaPct)}%"></div>
+                </div>
+            `;
+
+            tableEl.innerHTML = rows.map(r => `
+                <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0 space-y-0.5">
+                        <p class="font-extrabold text-blue-950 truncate">⛪ ${escapeHtml(r.name)} — <span class="text-amber-800">${escapeHtml(r.serviceName)}</span></p>
+                        <p class="text-[10px] text-slate-500">👥 ${r.totalUsers} مستخدم (${r.youthCount} مخدوم • ${r.staffCount} خادم) • 📅 ${r.sessionsCount} اجتماع • 📢 ${r.annCount} إعلان • 🚌 ${r.tripsCount} رحلة</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="bg-indigo-50 text-indigo-900 border border-indigo-200 text-[10px] font-black px-2.5 py-1 rounded-lg">💾 ${r.kb} KB</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${r.status === 'مفعّلة' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.status}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportSuperAdminUsageExcel() {
+            if (!isSuperAdminUser(currentUser) || typeof XLSX === 'undefined') return;
+            const rows = superAdminUsageCache.length ? superAdminUsageCache : [];
+            const sheetRows = rows.map((r, i) => ({
+                'م': i + 1,
+                'الكنيسة': r.name,
+                'الخدمة': r.serviceName,
+                'كود الانضمام': r.code,
+                'الحالة': r.status,
+                'إجمالي المستخدمين': r.totalUsers,
+                'المخدومين': r.youthCount,
+                'الخدام': r.staffCount,
+                'اجتماعات الحضور': r.sessionsCount,
+                'الإعلانات': r.annCount,
+                'الرحلات': r.tripsCount,
+                'استهلاك البيانات (KB)': r.kb
+            }));
+            const ws = XLSX.utils.json_to_sheet(sheetRows.length ? sheetRows : [{ 'ملاحظة': 'اضغط تحديث الآن أولاً' }]);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'استهلاك_الكنائس');
+            XLSX.writeFile(wb, `تقرير_استهلاك_منصة_مدارس_الاحد_${getDailyDateKey()}.xlsx`);
+            showToast('📥 تم التحميل', 'تم تصدير تقرير استهلاك الكنائس بصيغة Excel.');
+        }
+
+        async function changeSuperAdminCredentials() {
+            if (!isSuperAdminUser(currentUser)) return;
+            const phoneRaw = (document.getElementById('saAdminPhoneInput')?.value || '').trim();
+            const newPhone = typeof normalizePhone === 'function' ? normalizePhone(phoneRaw) : phoneRaw;
+            const curPass = (document.getElementById('saAdminCurrentPass')?.value || '').trim();
+            const newPass = (document.getElementById('saAdminNewPass')?.value || '').trim();
+            const confPass = (document.getElementById('saAdminConfirmPass')?.value || '').trim();
+            const msgEl = document.getElementById('saSecurityMsg');
+            const showMsg = (txt, ok) => {
+                if (!msgEl) return;
+                msgEl.classList.remove('hidden');
+                msgEl.className = `text-xs font-bold rounded-xl px-3 py-2 ${ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'}`;
+                msgEl.textContent = txt;
+            };
+
+            if (!newPhone) return showMsg('أدخل رقم موبايل صحيح.', false);
+            if (!curPass || !passwordsMatch(currentUser.password, curPass)) {
+                return showMsg('كلمة السر الحالية غير صحيحة.', false);
+            }
+            if (newPass && newPass.length < 4) {
+                return showMsg('كلمة السر الجديدة يجب أن تكون 4 أحرف فأكثر.', false);
+            }
+            if (newPass && newPass !== confPass) {
+                return showMsg('تأكيد كلمة السر الجديدة غير متطابق.', false);
+            }
+
+            const idx = ensureArray(state.users).findIndex(u => String(u.id) === String(currentUser.id));
+            if (idx === -1) return showMsg('تعذر العثور على حساب الأدمن في قائمة المستخدمين.', false);
+            state.users[idx].phone = newPhone;
+            if (newPass) state.users[idx].password = newPass;
+            state.users[idx].hasLogin = true;
+            currentUser = state.users[idx];
+            saveStateToLocalCache(state);
+            const saved = await persistState();
+            ['saAdminCurrentPass', 'saAdminNewPass', 'saAdminConfirmPass'].forEach(id => {
+                const el = document.getElementById(id); if (el) el.value = '';
+            });
+            showMsg(saved ? '✅ تم تحديث بيانات وكلمة سر أدمن المنصة وحفظها على السحابة بنجاح!' : '✅ تم الحفظ محلياً (تأكد من الاتصال بالسحابة).', true);
+            showToast('🔐 تم التحديث', 'تم حفظ كلمة السر وبيانات أدمن المنصة الجديدة.');
+        }
+
         function renderSuperAdminModalContent() {
             const statsEl = document.getElementById('superAdminStatsGrid');
             const listEl = document.getElementById('superAdminChurchesList');
@@ -3993,11 +4211,12 @@
                         <p class="text-[10px] font-bold text-indigo-800">الكود: ${escapeHtml(c.code || '')}</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="switchActiveChurchContext(platformChurchesRegistry['${escapeHtml(c.id)}'])" class="bg-blue-950 text-amber-300 text-[10px] font-extrabold px-2.5 py-1 rounded-lg">⛪ دخول</button>
                         <button type="button" onclick="copyTextWithToast('${escapeHtml(joinUrl)}','تم نسخ رابط الكنيسة')" class="bg-white border border-slate-300 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-lg">🔗 الرابط</button>
                         ${!isDefault ? (c.status !== 'active'
                             ? `<button type="button" onclick="updateChurchStatusAsSuperAdmin('${escapeHtml(c.id)}','active')" class="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg">✅ تفعيل</button>`
                             : `<button type="button" onclick="updateChurchStatusAsSuperAdmin('${escapeHtml(c.id)}','suspended')" class="bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold px-2.5 py-1 rounded-lg">⏸️ إيقاف</button>`) +
-                            `<button type="button" onclick="deleteChurchAsSuperAdmin('${escapeHtml(c.id)}')" class="bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold px-2 py-1 rounded-lg">🗑️</button>` : ''}
+                            `<button type="button" onclick="deleteChurchAsSuperAdmin('${escapeHtml(c.id)}')" class="bg-red-600 hover:bg-red-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg">🗑️ حذف نهائي</button>` : ''}
                     </div>
                 </div>`;
             }).join('');
