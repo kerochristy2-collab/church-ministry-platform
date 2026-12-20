@@ -1302,12 +1302,13 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <input id="regChurchServiceName" type="text" placeholder="اسم الخدمة / الأسرة (مثلاً: خدمة ثانوي بنين)" class="app-input text-xs p-2.5 rounded-xl">
                                 <select id="regChurchCategory" class="app-input text-xs p-2.5 rounded-xl font-bold text-blue-950">
-                                    <option value="ثانوي">خدمة ثانوي</option>
-                                    <option value="إعدادي">خدمة إعدادي</option>
+                                    <option value="حضانة">حضانة و KG</option>
+                                    <option value="ابتدائي">خدمة ابتدائي (1 إلى 6)</option>
+                                    <option value="إعدادي">خدمة إعدادي (1 إلى 3)</option>
+                                    <option value="ثانوي">خدمة ثانوي (1 إلى 3)</option>
                                     <option value="جامعة">خدمة جامعة</option>
-                                    <option value="شباب">اجتماع شباب</option>
-                                    <option value="ابتدائي">خدمة ابتدائي</option>
-                                    <option value="عامة">خدمة عامة</option>
+                                    <option value="شباب">اجتماع شباب وخريجين</option>
+                                    <option value="عامة" selected>خدمة عامة (كل المراحل)</option>
                                 </select>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -3310,6 +3311,18 @@
                         <label class="font-bold text-slate-600 block mb-1">اسم الخدمة:</label>
                         <input id="setServiceName" type="text" class="app-input w-full p-2.5 rounded-xl">
                     </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-600 block mb-1"><i class="fa-solid fa-layer-group text-amber-600 ml-1"></i> الفئة المستهدفة للخدمة (تضبط أسماء الفصول تلقائياً):</label>
+                        <select id="setMinistryCategory" class="app-input w-full p-2.5 rounded-xl font-bold text-blue-950">
+                            <option value="حضانة">حضانة و KG (تمهيدي، KG1، KG2)</option>
+                            <option value="ابتدائي">ابتدائي (أولى إلى سادسة ابتدائي)</option>
+                            <option value="إعدادي">إعدادي (أولى، تانية، تالتة إعدادي)</option>
+                            <option value="ثانوي">ثانوي (أولى، تانية، تالتة ثانوي)</option>
+                            <option value="جامعة">جامعة (الفرقة الأولى إلى الخامسة)</option>
+                            <option value="شباب">شباب وخريجين (جامعي، خريجين، عاملين)</option>
+                            <option value="عامة">خدمة عامة (كل المراحل من حضانة لشباب)</option>
+                        </select>
+                    </div>
                     <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3 space-y-2">
                         <label class="font-extrabold text-blue-950 block"><i class="fa-solid fa-calendar-day text-amber-600 ml-1"></i> موعد الاجتماع الأسبوعي:</label>
                         <div class="grid grid-cols-2 gap-2 items-center">
@@ -3604,13 +3617,104 @@
         let selectedDeleteYouthId = null;
         let tayoOperationMode = 'add';
 
-        const STAGES_LIST = ['أولى ثانوي', 'تانية ثانوي', 'تالتة ثانوي'];
-        const GRADUATED_GRADE = 'خريج ثانوي (جامعة)';
-        const STAGE_CLASS_DEFS = [
-            { id: 'cls_stage_1', stage: 'أولى ثانوي', name: 'فصل أولى ثانوي', description: 'فصل الصف الأول الثانوي' },
-            { id: 'cls_stage_2', stage: 'تانية ثانوي', name: 'فصل تانية ثانوي', description: 'فصل الصف الثاني الثانوي' },
-            { id: 'cls_stage_3', stage: 'تالتة ثانوي', name: 'فصل تالتة ثانوي', description: 'فصل الصف الثالث الثانوي' }
-        ];
+        const MINISTRY_CATEGORY_PRESETS = {
+            'حضانة': {
+                stages: ['تمهيدي', 'KG1', 'KG2'],
+                graduated: 'خريج حضانة'
+            },
+            'ابتدائي': {
+                stages: ['أولى ابتدائي', 'تانية ابتدائي', 'تالتة ابتدائي', 'رابعة ابتدائي', 'خامسة ابتدائي', 'سادسة ابتدائي'],
+                graduated: 'خريج ابتدائي'
+            },
+            'إعدادي': {
+                stages: ['أولى إعدادي', 'تانية إعدادي', 'تالتة إعدادي'],
+                graduated: 'خريج إعدادي'
+            },
+            'ثانوي': {
+                stages: ['أولى ثانوي', 'تانية ثانوي', 'تالتة ثانوي'],
+                graduated: 'خريج ثانوي (جامعة)'
+            },
+            'جامعة': {
+                stages: ['الفرقة الأولى', 'الفرقة الثانية', 'الفرقة الثالثة', 'الفرقة الرابعة', 'دراسات عليا / خامسة'],
+                graduated: 'خريج جامعة'
+            },
+            'شباب': {
+                stages: ['شباب جامعي', 'خريجين', 'عاملين'],
+                graduated: 'أسر / خدمة عامة'
+            },
+            'عامة': {
+                stages: ['حضانة', 'ابتدائي', 'إعدادي', 'ثانوي', 'جامعة', 'شباب وخريجين'],
+                graduated: 'خدمة عامة'
+            }
+        };
+
+        let activeMinistryCategory = 'عامة';
+        let STAGES_LIST = [...MINISTRY_CATEGORY_PRESETS['عامة'].stages];
+        let GRADUATED_GRADE = MINISTRY_CATEGORY_PRESETS['عامة'].graduated;
+        let STAGE_CLASS_DEFS = STAGES_LIST.map((st, idx) => ({
+            id: 'cls_stage_' + (idx + 1),
+            stage: st,
+            name: 'فصل ' + st,
+            description: 'فصل ' + st
+        }));
+
+        const ALL_KNOWN_PRESET_STAGES = new Set(
+            Object.values(MINISTRY_CATEGORY_PRESETS).flatMap(p => [...p.stages, p.graduated])
+        );
+
+        function applyMinistryCategoryStages(category) {
+            const key = MINISTRY_CATEGORY_PRESETS[category] ? category : 'عامة';
+            activeMinistryCategory = key;
+            const preset = MINISTRY_CATEGORY_PRESETS[key];
+            STAGES_LIST = [...preset.stages];
+            GRADUATED_GRADE = preset.graduated;
+            STAGE_CLASS_DEFS = STAGES_LIST.map((st, idx) => ({
+                id: 'cls_stage_' + (idx + 1),
+                stage: st,
+                name: 'فصل ' + st,
+                description: 'فصل ' + st
+            }));
+            syncAllStageDropdownsToCategory();
+        }
+
+        function syncAllStageDropdownsToCategory() {
+            if (typeof document === 'undefined') return;
+            const specialValues = new Set(['الكل', 'كل المراحل', 'كل الفصول', 'غير محدد', 'بدون فصل', '']);
+            document.querySelectorAll('select').forEach(sel => {
+                if (sel.id === 'regChurchCategory' || sel.id === 'setMinistryCategory') return;
+                const opts = Array.from(sel.options || []);
+                const isStageSelect = sel.dataset.stageSelect === '1' || opts.some(o => ALL_KNOWN_PRESET_STAGES.has(o.value));
+                if (!isStageSelect) return;
+                sel.dataset.stageSelect = '1';
+                const prevVal = sel.value;
+                const hadGraduated = sel.dataset.hadGraduated === '1' || opts.some(o => o.value.includes('خريج') || o.value === GRADUATED_GRADE);
+                if (hadGraduated) sel.dataset.hadGraduated = '1';
+                const leadingSpecials = [];
+                const trailingSpecials = [];
+                let seenStage = false;
+                opts.forEach(o => {
+                    if (specialValues.has(o.value)) {
+                        const copy = { value: o.value, text: o.textContent };
+                        if (!seenStage) leadingSpecials.push(copy);
+                        else trailingSpecials.push(copy);
+                    } else if (ALL_KNOWN_PRESET_STAGES.has(o.value)) {
+                        seenStage = true;
+                    }
+                });
+                const newOptions = [
+                    ...leadingSpecials,
+                    ...STAGES_LIST.map(st => ({ value: st, text: 'فصل ' + st })),
+                    ...(hadGraduated ? [{ value: GRADUATED_GRADE, text: GRADUATED_GRADE }] : []),
+                    ...trailingSpecials
+                ];
+                sel.innerHTML = newOptions.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.text)}</option>`).join('');
+                if (newOptions.some(o => o.value === prevVal)) {
+                    sel.value = prevVal;
+                } else if (newOptions.length > 0) {
+                    sel.value = newOptions[0].value;
+                }
+            });
+        }
         const CHAT_REACTION_EMOJIS = ['❤️', '👍', '🙏', '😂', '😢', '✝️'];
 
         const DRAFT_STORAGE_KEY = 'sunday_school_drafts_v1';
@@ -3890,6 +3994,7 @@
                 appSettings: {
                     churchName: name,
                     serviceName: serviceName,
+                    ministryCategory: category,
                     meetingDay: 'الجمعة',
                     meetingHour24: '18:30',
                     meetingTime: 'الجمعة من كل أسبوع الساعة 6:30 مساءً',
@@ -4507,31 +4612,40 @@
 
         function normalizeGrade(raw) {
             if (raw === null || raw === undefined) return '';
-            let s = toEnglishDigits(String(raw)).trim();
-            if (!s) return '';
-            s = s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').toLowerCase();
+            const trimmed = String(raw).trim();
+            if (!trimmed) return '';
+            if (trimmed === GRADUATED_GRADE) return GRADUATED_GRADE;
+            if (STAGES_LIST.includes(trimmed)) return trimmed;
+            if (ALL_KNOWN_PRESET_STAGES.has(trimmed)) return trimmed;
+
+            let s = toEnglishDigits(trimmed).replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').toLowerCase();
             if (s.includes('كل المراحل') || s.includes('كل الفصول')) return 'كل المراحل';
-            if (s.includes('خريج') || s.includes('جامع')) return GRADUATED_GRADE;
-            if (s === '1' || s.includes('اولي') || s.includes('الاول') || s.includes('1ث') || s.includes('1 ث') || s.includes('g10') || s.includes('grade 10')) {
-                return 'أولى ثانوي';
+
+            // تطابق ذكي مع أي فصل في قائمة المرحلة الحالية للكنيسة
+            for (const st of STAGES_LIST) {
+                const stNorm = st.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').toLowerCase();
+                if (s === stNorm || s === ('فصل ' + stNorm) || s.includes(stNorm)) return st;
             }
-            if (s === '2' || s.includes('تانيه') || s.includes('ثانيه') || s.includes('تنيه') || s.includes('الثاني') || s.includes('2ث') || s.includes('2 ث') || s.includes('g11') || s.includes('grade 11')) {
-                return 'تانية ثانوي';
+            if (s.includes('خريج')) return GRADUATED_GRADE;
+
+            // تطابق رقمي (1، 2، 3...) مع ترتيب فصول المرحلة الحالية
+            const numMatch = s.match(/^(\d+)$/);
+            if (numMatch) {
+                const idx = parseInt(numMatch[1], 10) - 1;
+                if (idx >= 0 && idx < STAGES_LIST.length) return STAGES_LIST[idx];
             }
-            if (s === '3' || s.includes('تالته') || s.includes('ثالثه') || s.includes('الثالث') || s.includes('3ث') || s.includes('3 ث') || s.includes('g12') || s.includes('grade 12')) {
-                return 'تالتة ثانوي';
-            }
-            return '';
+            return trimmed;
         }
 
         // ================= ANNUAL 15/10 PROMOTION ENGINE =================
         function getNextAcademicGrade(grade) {
             const norm = normalizeGrade(grade);
-            if (norm === 'أولى ثانوي') return 'تانية ثانوي';
-            if (norm === 'تانية ثانوي') return 'تالتة ثانوي';
-            if (norm === 'تالتة ثانوي') return GRADUATED_GRADE;
+            if (!norm) return '';
             if (norm === GRADUATED_GRADE) return GRADUATED_GRADE;
-            return '';
+            const idx = STAGES_LIST.indexOf(norm);
+            if (idx === -1) return norm;
+            if (idx < STAGES_LIST.length - 1) return STAGES_LIST[idx + 1];
+            return GRADUATED_GRADE;
         }
 
         function getPromotionCycleYearForDate(dateObj = new Date(), month = 10, day = 15) {
@@ -6758,9 +6872,7 @@
                         <div>
                             <select onchange="updateServantStage('${u.id}', this.value)" class="app-input w-full text-[11px] p-1.5 rounded-lg font-bold">
                                 <option value="" ${!u.stage ? 'selected' : ''}>الفصل: غير محدد</option>
-                                <option value="أولى ثانوي" ${u.stage === 'أولى ثانوي' ? 'selected' : ''}>فصل أولى ثانوي</option>
-                                <option value="تانية ثانوي" ${u.stage === 'تانية ثانوي' ? 'selected' : ''}>فصل تانية ثانوي</option>
-                                <option value="تالتة ثانوي" ${u.stage === 'تالتة ثانوي' ? 'selected' : ''}>فصل تالتة ثانوي</option>
+                                ${STAGES_LIST.map(st => `<option value="${escapeHtml(st)}" ${u.stage === st ? 'selected' : ''}>فصل ${escapeHtml(st)}</option>`).join('')}
                                 <option value="كل المراحل" ${u.stage === 'كل المراحل' ? 'selected' : ''}>كل الفصول</option>
                             </select>
                         </div>
@@ -8903,6 +9015,10 @@
 
         // ================= SETTINGS & NAVIGATION =================
         function applyChurchSettings() {
+            const cat = (state.appSettings && state.appSettings.ministryCategory) || (getActiveChurchRecord && getActiveChurchRecord().category) || 'عامة';
+            if (typeof applyMinistryCategoryStages === 'function') {
+                applyMinistryCategoryStages(cat);
+            }
             document.getElementById('loginChurchName').textContent = state.appSettings.churchName;
             document.getElementById('loginServiceName').textContent = state.appSettings.serviceName;
             document.getElementById('headerChurchName').textContent = state.appSettings.churchName;
@@ -8935,6 +9051,8 @@
             tempBrandIconBase64 = null;
             document.getElementById('setChurchName').value = state.appSettings.churchName;
             document.getElementById('setServiceName').value = state.appSettings.serviceName;
+            const catEl = document.getElementById('setMinistryCategory');
+            if (catEl) catEl.value = state.appSettings.ministryCategory || activeMinistryCategory || 'عامة';
             const hour24 = state.appSettings.meetingHour24 || extractHour24FromLegacyTime(state.appSettings.meetingTime);
             document.getElementById('setMeetingHour').value = hour24;
             updateMeetingTimePreview();
@@ -8974,6 +9092,11 @@
             if (!currentUser || !['servant', 'leader'].includes(currentUser.role)) return;
             state.appSettings.churchName = document.getElementById('setChurchName').value.trim() || state.appSettings.churchName;
             state.appSettings.serviceName = document.getElementById('setServiceName').value.trim() || state.appSettings.serviceName;
+            const catEl = document.getElementById('setMinistryCategory');
+            if (catEl && catEl.value) {
+                state.appSettings.ministryCategory = catEl.value;
+                applyMinistryCategoryStages(catEl.value);
+            }
             const chosenHour = document.getElementById('setMeetingHour').value || state.appSettings.meetingHour24 || '18:30';
             state.appSettings.meetingDay = 'الجمعة';
             state.appSettings.meetingHour24 = chosenHour;
@@ -9849,7 +9972,7 @@
             };
 
             // تجميع المخدومين حسب الفصل مع إمكانية الطي والفتح لكل فصل
-            const preferredOrder = ['أولى ثانوي', 'تانية ثانوي', 'تالتة ثانوي', GRADUATED_GRADE];
+            const preferredOrder = [...STAGES_LIST, GRADUATED_GRADE];
             const groupsMap = {};
             filtered.forEach(y => {
                 const gk = y.grade || 'غير محدد';
@@ -9878,7 +10001,7 @@
                 const list = groupsMap[gk];
                 const presInGroup = list.filter(y => isYouthPresentForDate(y, sessionDate)).length;
                 const isCollapsed = !searchQuery && Boolean(collapsedAttendanceGrades[gk]);
-                const label = gk === GRADUATED_GRADE ? 'خريج ثانوي (جامعة)' : formatStageAsClass(gk);
+                const label = gk === GRADUATED_GRADE ? GRADUATED_GRADE : formatStageAsClass(gk);
                 return `
                 <div class="lg:col-span-2 space-y-2.5">
                     <button type="button" onclick="toggleAttendanceClassCollapse('${escapeHtml(gk).replace(/'/g, "\\'")}')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-2xl border bg-slate-50 hover:bg-amber-50/60 border-slate-200 transition text-right">
@@ -13894,7 +14017,7 @@
             `;
 
             // حساب التزام الفصول (Class Streaks)
-            const grades = ['أولى ثانوي', 'تانية ثانوي', 'تالتة ثانوي', GRADUATED_GRADE];
+            const grades = [...STAGES_LIST, GRADUATED_GRADE];
             const users = ensureArray(state.users).filter(u => u.role === 'youth');
             const stats = grades.map(g => {
                 const gUsers = users.filter(u => (u.grade || 'غير محدد') === g);
@@ -14748,7 +14871,7 @@
             const ledger = (state.attendanceLedger && typeof state.attendanceLedger === 'object') ? state.attendanceLedger : {};
             const allDates = Object.keys(ledger).sort().reverse();
             const monthDates = allDates.slice(0, 4);
-            const grades = ['أولى ثانوي', 'تانية ثانوي', 'تالتة ثانوي', GRADUATED_GRADE];
+            const grades = [...STAGES_LIST, GRADUATED_GRADE];
 
             const classRates = grades.map(g => {
                 const gYouths = youths.filter(y => (y.grade || 'غير محدد') === g);
