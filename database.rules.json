@@ -1,0 +1,99 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "churchesRegistry": {
+      ".read": "auth != null",
+      "$churchId": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['code', 'name', 'serviceName', 'status'])"
+      }
+    },
+    "platformBroadcast": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "churches": {
+      "$churchId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "attendanceLedger": {
+          "$sessionDate": {
+            "$youthKey": {
+              ".validate": "newData.hasChildren(['present'])"
+            }
+          }
+        },
+        "tayoStore": {
+          "items": {
+            "$itemId": {
+              ".validate": "newData.hasChildren(['name', 'cost'])"
+            }
+          },
+          "orders": {
+            "$orderId": {
+              ".validate": "newData.hasChildren(['itemId', 'userId', 'cost', 'status'])"
+            }
+          }
+        },
+        "trips": {
+          "$tripId": {
+            ".validate": "newData.hasChildren(['title'])"
+          }
+        },
+        "followupLogs": {
+          "$youthKey": {
+            "$logId": {
+              ".validate": "newData.hasChildren(['note', 'servantId'])"
+            }
+          }
+        },
+        "lessonLibrary": {
+          "$lessonId": {
+            ".validate": "newData.hasChildren(['title', 'authorId'])"
+          }
+        }
+      }
+    },
+    "thanawyPatriarchsMasterV10": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "attendanceLedger": {
+        "$sessionDate": {
+          "$youthKey": {
+            ".validate": "newData.hasChildren(['present'])"
+          }
+        }
+      },
+      "tayoStore": {
+        "items": {
+          "$itemId": {
+            ".validate": "newData.hasChildren(['name', 'cost'])"
+          }
+        },
+        "orders": {
+          "$orderId": {
+            ".validate": "newData.hasChildren(['itemId', 'userId', 'cost', 'status'])"
+          }
+        }
+      },
+      "trips": {
+        "$tripId": {
+          ".validate": "newData.hasChildren(['title'])"
+        }
+      },
+      "followupLogs": {
+        "$youthKey": {
+          "$logId": {
+            ".validate": "newData.hasChildren(['note', 'servantId'])"
+          }
+        }
+      },
+      "lessonLibrary": {
+        "$lessonId": {
+          ".validate": "newData.hasChildren(['title', 'authorId'])"
+        }
+      }
+    }
+  }
+}

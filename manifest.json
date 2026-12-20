@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "منصة خدمات الكنائس — Khedma Platform",
+  "short_name": "منصة الخدمة",
+  "description": "منصة خدمات الكنائس المتعددة (Multi-Tenant) لإدارة الاجتماعات، الحضور بالـ QR، الرحلات، متجر النقاط، الافتقاد الذكي، والتقارير لكل كنيسة بشكل معزول ومجاني.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#08142b",
+  "theme_color": "#08142b",
+  "categories": ["education", "lifestyle", "social"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
