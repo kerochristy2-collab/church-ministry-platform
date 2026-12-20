@@ -3563,10 +3563,10 @@
         ];
         const CHAT_REACTION_EMOJIS = ['❤️', '👍', '🙏', '😂', '😢', '✝️'];
 
-        const DRAFT_STORAGE_KEY = 'thanawy_patriarchs_drafts_v1';
-        const SESSION_UID_KEY = 'thanawy_patriarchs_session_uid';
-        const SESSION_TAB_KEY = 'thanawy_patriarchs_active_tab';
-        const SESSION_CHAT_THREAD_KEY = 'thanawy_patriarchs_chat_thread';
+        const DRAFT_STORAGE_KEY = 'sunday_school_drafts_v1';
+        let SESSION_UID_KEY = 'sunday_school_session_uid_v1';
+        const SESSION_TAB_KEY = 'sunday_school_active_tab_v1';
+        const SESSION_CHAT_THREAD_KEY = 'sunday_school_chat_thread_v1';
 
         // ================= MULTI-TENANT CHURCH PLATFORM & SUPER ADMIN =================
         const ACTIVE_CHURCH_STORAGE_KEY = 'sunday_school_platform_active_church_v1';
@@ -3602,6 +3602,7 @@
             } catch (e) {}
         })();
 
+        SESSION_UID_KEY = 'sunday_school_session_uid_v1_' + activeChurchId;
         function getActiveChurchDbRoot() {
             if (!activeChurchId || activeChurchId === DEFAULT_CHURCH_ID) return 'sundaySchoolPlatformV1';
             const cleanId = String(activeChurchId).replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -3713,7 +3714,7 @@
             try {
                 localStorage.setItem(ACTIVE_CHURCH_STORAGE_KEY, JSON.stringify({ id: activeChurchId, code: activeChurchCode }));
                 localStorage.removeItem(SESSION_UID_KEY);
-                localStorage.removeItem('thanawy_patriarchs_local_cache_v1');
+                localStorage.removeItem((`sunday_school_state_v1_` + activeChurchId));
                 const url = new URL(window.location.href);
                 url.searchParams.set('church', activeChurchCode);
                 window.location.href = url.toString();
@@ -5493,8 +5494,8 @@
         let quizScore = parseInt(localStorage.getItem('youth_quiz_score') || '0', 10);
         let answeredQuizzesLocal = JSON.parse(localStorage.getItem('answered_quizzes') || '{}');
 
-        const OFFLINE_ATT_QUEUE_KEY = 'thanawy_patriarchs_offline_att_queue_v1';
-        const DEVICE_ID_KEY = 'thanawy_patriarchs_device_id_v1';
+        let OFFLINE_ATT_QUEUE_KEY = 'sunday_school_att_queue_v1';
+        const DEVICE_ID_KEY = 'sunday_school_device_id_v1';
         let isFirebaseOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
         let inFlightCloudSaves = 0;
         let isSyncingAttendanceQueue = false;
@@ -5533,7 +5534,7 @@
 
         function saveStateToLocalCache(snapshotState) {
             try {
-                localStorage.setItem('thanawy_patriarchs_local_state', JSON.stringify(snapshotState));
+                localStorage.setItem((`sunday_school_state_v1_` + activeChurchId), JSON.stringify(snapshotState));
             } catch (e) {
                 try {
                     const slimState = JSON.parse(JSON.stringify(snapshotState));
@@ -5544,7 +5545,7 @@
                             prepFiles: ensureArray(u.prepFiles).map(p => ({ ...p, dataUrl: '' }))
                         }));
                     }
-                    localStorage.setItem('thanawy_patriarchs_local_state', JSON.stringify(slimState));
+                    localStorage.setItem((`sunday_school_state_v1_` + activeChurchId), JSON.stringify(slimState));
                 } catch (e2) {}
             }
         }
@@ -5864,7 +5865,7 @@
         function initFirebaseSync() {
             const badge = document.getElementById('cloudStatusBadge');
             try {
-                const cached = localStorage.getItem('thanawy_patriarchs_local_state');
+                const cached = localStorage.getItem((`sunday_school_state_v1_` + activeChurchId));
                 if (cached) {
                     state = normalizeState(JSON.parse(cached));
                     applyPendingAttendanceQueueToState(state);
@@ -5951,7 +5952,7 @@
                 }
             } else {
                 try {
-                    const cached = localStorage.getItem('thanawy_patriarchs_local_state');
+                    const cached = localStorage.getItem((`sunday_school_state_v1_` + activeChurchId));
                     if (cached) {
                         state = normalizeState(JSON.parse(cached));
                         applyPendingAttendanceQueueToState(state);
@@ -8346,7 +8347,7 @@
 
         // ================= UNREAD BADGES (سؤال سري + شات سري) =================
         // العدّادات بتتحسب لكل مستخدم على جهازه: اللي اتشاف قبل كده بيتسجّل في localStorage
-        const UNREAD_STORE_PREFIX = 'thanawy_patriarchs_unread_v1_';
+        const UNREAD_STORE_PREFIX = (`sunday_school_unread_v1_` + activeChurchId + `_`);
 
         function unreadStoreKey() {
             return currentUser ? UNREAD_STORE_PREFIX + String(currentUser.id) : '';
@@ -12127,7 +12128,7 @@
         // ================= PRIVATE PERSONAL NOTES (ملاحظات سرية خاصة بالمخدوم على جهازه فقط) =================
         function getPrivateNotesStorageKey() {
             if (!currentUser || !currentUser.id) return '';
-            return 'thanawy_patriarchs_private_notes_v1_' + String(currentUser.id);
+            return (`sunday_school_notes_v1_` + activeChurchId + `_`) + String(currentUser.id);
         }
 
         function readPrivateNotes() {
@@ -12811,7 +12812,7 @@
 
         function getFriendPostsSeenStorageKey() {
             if (!currentUser || !currentUser.id) return '';
-            return 'thanawy_patriarchs_friend_posts_seen_v1_' + String(currentUser.id);
+            return (`sunday_school_friend_posts_v1_` + activeChurchId + `_`) + String(currentUser.id);
         }
 
         function readFriendPostsSeenMap() {
