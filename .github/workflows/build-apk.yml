@@ -60,7 +60,9 @@ jobs:
             "appName": "خدمة مدارس الأحد",
             "webDir": "www",
             "server": {
-              "androidScheme": "https"
+              "url": "https://kerochristy2-collab.github.io/church-ministry-platform/",
+              "androidScheme": "https",
+              "cleartext": false
             },
             "android": {
               "allowMixedContent": true
