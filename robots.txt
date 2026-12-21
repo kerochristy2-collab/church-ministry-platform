@@ -1,6 +1,5 @@
-# Strict Anti-AI Scraping & Anti-Indexing Policy
-# منصة خدمة مدارس الأحد — يمنع تماماً فهرسة البيانات أو استخدامها في تدريب أي نماذج ذكاء اصطناعي
-
+# منصة خدمة مدارس الأحد — سياسة الفهرسة ومنع زواحف الذكاء الاصطناعي
+# 1. حظر تام لكل زواحف وتدريب الذكاء الاصطناعي (Zero-AI Crawling)
 User-agent: GPTBot
 Disallow: /
 
@@ -49,5 +48,12 @@ Disallow: /
 User-agent: Diffbot
 Disallow: /
 
+# 2. السماح لمحركات البحث بفهرسة الصفحة التعريفية وسياسة الخصوصية فقط (مع حجب التطبيق والبيانات)
 User-agent: *
-Disallow: /
+Allow: /church-ministry-platform/landing.html
+Allow: /church-ministry-platform/privacy-policy.html
+Allow: /church-ministry-platform/sitemap.xml
+Disallow: /church-ministry-platform/index.html
+Disallow: /church-ministry-platform/database.rules.json
+
+Sitemap: https://kerochristy2-collab.github.io/church-ministry-platform/sitemap.xml

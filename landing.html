@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة خدمة مدارس الأحد — تطبيق متكامل لإدارة خدمات الكنائس والحضور والافتقاد</title>
+    <meta name="description" content="منصة خدمة مدارس الأحد: تطبيق وموقع مجاني متكامل لإدارة خدمات الكنائس (حضانة، ابتدائي، إعدادي، ثانوي، جامعة، شباب) بعزل كامل لكل كنيسة، تسجيل حضور بالـ QR وأوفلاين، افتقاد ذكي، متجر طايو، حجز رحلات، وتقارير Excel و PDF.">
+    <meta name="keywords" content="منصة خدمة مدارس الأحد, تطبيق مدارس الأحد, برنامج إدارة الكنائس, تسجيل حضور QR للكنيسة, نظام افتقاد المخدومين, متجر الطايو, حجز رحلات الكنيسة, تطبيق كنيسة أندرويد">
+    <meta name="robots" content="index, follow, noai, noimageai">
+    <meta name="author" content="kerollous fawzy">
+    <link rel="canonical" href="https://kerochristy2-collab.github.io/church-ministry-platform/landing.html">
+
+    <!-- Open Graph / Social Sharing Card (Facebook, WhatsApp, Telegram) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:title" content="منصة خدمة مدارس الأحد — تطبيق واحد لكل خدمات الكنيسة">
+    <meta property="og:description" content="سجّل كنيستك في دقائق: كود انضمام خاص، حضور بالـ QR وأوفلاين، افتقاد ذكي، متجر طايو وأوسمة، حجز رحلات، وتأمين شامل للبيانات.">
+    <meta property="og:url" content="https://kerochristy2-collab.github.io/church-ministry-platform/landing.html">
+    <meta property="og:image" content="https://kerochristy2-collab.github.io/church-ministry-platform/icon-512.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="منصة خدمة مدارس الأحد — تطبيق متكامل لإدارة خدمات الكنائس">
+    <meta name="twitter:description" content="منصة مجانية وآمنة لإدارة حضور وافتقاد وأنشطة مدارس الأحد بعزل كامل لكل كنيسة.">
+    <meta name="twitter:image" content="https://kerochristy2-collab.github.io/church-ministry-platform/icon-512.png">
+
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <meta name="theme-color" content="#08142b">
+
+    <!-- JSON-LD Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "منصة خدمة مدارس الأحد",
+      "operatingSystem": "Android, iOS (PWA), Web",
+      "applicationCategory": "EducationApplication",
+      "inLanguage": "ar",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EGP"
+      },
+      "description": "منصة متكاملة لإدارة خدمات الكنائس ومدارس الأحد بعزل كامل للبيانات لكل كنيسة، تسجيل حضور بالـ QR وأوفلاين، افتقاد ذكي، متجر الطايو، حجز الرحلات، وتقارير Excel و PDF.",
+      "url": "https://kerochristy2-collab.github.io/church-ministry-platform/landing.html",
+      "downloadUrl": "https://github.com/kerochristy2-collab/church-ministry-platform/releases/download/latest-apk/sunday-school-platform.apk",
+      "image": "https://kerochristy2-collab.github.io/church-ministry-platform/icon-512.png",
+      "author": {
+        "@type": "Person",
+        "name": "kerollous fawzy",
+        "email": "mailto:kerollousfawzy@gmail.com"
+      }
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background: #061024; color: #eef4ff; scroll-behavior: smooth; }
+        .font-heritage { font-family: 'Amiri', serif; }
+        .hero-bg {
+            background-image:
+                linear-gradient(180deg, rgba(6, 16, 36, 0.84) 0%, rgba(8, 20, 43, 0.78) 50%, rgba(6, 16, 36, 0.98) 100%),
+                url('./platform-bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #fde68a 0%, #f6c453 45%, #d99b26 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(16, 32, 66, 0.68);
+            border: 1px solid rgba(246, 196, 83, 0.22);
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(246, 196, 83, 0.55);
+            box-shadow: 0 18px 40px -15px rgba(246, 196, 83, 0.22);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #f6c453 0%, #e0a025 100%);
+            color: #08142b;
+        }
+        .btn-gold:hover {
+            filter: brightness(1.06);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-[#061024]/90 backdrop-blur-md border-b border-amber-400/20">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3">
+                <img src="./icon-192.png" alt="شعار منصة خدمة مدارس الأحد" class="w-10 h-10 rounded-xl border border-amber-400/50 shadow-md object-cover">
+                <div>
+                    <p class="font-black text-sm sm:text-base text-white leading-tight">منصة خدمة مدارس الأحد</p>
+                    <p class="text-[10px] text-amber-300 font-bold">تطبيق واحد لكل خدمات الكنيسة</p>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-200">
+                <a href="#features" class="hover:text-amber-300 transition">المميزات</a>
+                <a href="#how-it-works" class="hover:text-amber-300 transition">كيف تبدأ؟</a>
+                <a href="#security" class="hover:text-amber-300 transition">الأمان والخصوصية</a>
+                <a href="#faq" class="hover:text-amber-300 transition">الأسئلة الشائعة</a>
+                <a href="#contact" class="hover:text-amber-300 transition">تواصل معنا</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="./index.html" class="btn-gold text-xs font-black px-4 py-2 rounded-xl shadow-md transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>افتح المنصة</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="hero-bg relative overflow-hidden py-16 sm:py-24 px-4 border-b border-amber-400/20">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-200 text-xs font-extrabold">
+                    <i class="fa-solid fa-church text-amber-400"></i>
+                    <span>منصة مجانية متكاملة لإدارة خدمات الكنائس ومدارس الأحد</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-black leading-tight text-white">
+                    أدِر خدمة كنيستك باحترافية
+                    <span class="block gold-text mt-1">كل كنيسة بهويتها وبياناتها الخاصة</span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-200/95 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    منصة ذكية تجمع <strong>تسجيل الحضور بالـ QR وأوفلاين</strong>، <strong>الافتقاد الذكي والتقارير</strong>، <strong>متجر الطايو والأوسمة</strong>، <strong>حجز الرحلات والمدفوعات</strong>، و<strong>خطة قراءة الكتاب المقدس</strong> — لكل المراحل (حضانة، ابتدائي، إعدادي، ثانوي، جامعة، شباب) بعزل وأمان كامل لبيانات كل كنيسة.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="./index.html" class="btn-gold text-sm font-black px-6 py-3.5 rounded-2xl shadow-lg transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span>افتح المنصة وسجّل كنيستك مجاناً</span>
+                    </a>
+                    <a href="https://github.com/kerochristy2-collab/church-ministry-platform/releases/download/latest-apk/sunday-school-platform.apk" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold px-6 py-3.5 rounded-2xl shadow-lg border border-emerald-400/40 transition inline-flex items-center gap-2">
+                        <i class="fa-brands fa-android text-lg"></i>
+                        <span>تحميل تطبيق الأندرويد (APK)</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                    <div class="glass-card rounded-2xl p-3 text-center">
+                        <p class="text-amber-300 font-black text-base">100%</p>
+                        <p class="text-[11px] text-slate-300 font-bold">عزل بيانات كل كنيسة</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 text-center">
+                        <p class="text-emerald-300 font-black text-base"><i class="fa-solid fa-qrcode"></i> QR</p>
+                        <p class="text-[11px] text-slate-300 font-bold">حضور سريع وأوفلاين</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 text-center">
+                        <p class="text-sky-300 font-black text-base"><i class="fa-solid fa-rotate"></i> OTA</p>
+                        <p class="text-[11px] text-slate-300 font-bold">تحديث داخلي تلقائي</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 text-center">
+                        <p class="text-rose-300 font-black text-base"><i class="fa-solid fa-shield-halved"></i> Zero-AI</p>
+                        <p class="text-[11px] text-slate-300 font-bold">سرية تامة للبيانات</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual App Showcase Card -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="glass-card rounded-[2rem] p-5 max-w-sm w-full space-y-4 shadow-2xl border-amber-400/40">
+                    <div class="flex items-center gap-3 border-b border-white/10 pb-3">
+                        <img src="./icon-512.png" alt="أيقونة تطبيق خدمة مدارس الأحد" class="w-14 h-14 rounded-2xl border-2 border-amber-400/60 shadow-lg">
+                        <div>
+                            <h2 class="font-black text-base text-white">خدمة مدارس الأحد</h2>
+                            <p class="text-xs text-amber-300 font-bold">تطبيق أندرويد رسمي + ويب + آيفون</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5 text-xs">
+                        <div class="flex items-center gap-3 bg-white/5 rounded-xl p-2.5 border border-white/10">
+                            <span class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-key"></i></span>
+                            <div>
+                                <p class="font-extrabold text-white">كود خاص لكل كنيسة</p>
+                                <p class="text-[11px] text-slate-300">يدخله الخدام والمخدومين ليتحول التطبيق باسم وشعار كنيستهم</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/5 rounded-xl p-2.5 border border-white/10">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-qrcode"></i></span>
+                            <div>
+                                <p class="font-extrabold text-white">كارت QR خاص لكل مخدوم</p>
+                                <p class="text-[11px] text-slate-300">مسح بالكاميرا لتسجيل الحضور في ثانية حتى بدون إنترنت</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/5 rounded-xl p-2.5 border border-white/10">
+                            <span class="w-8 h-8 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-award"></i></span>
+                            <div>
+                                <p class="font-extrabold text-white">متجر الطايو والأوسمة التلقائية</p>
+                                <p class="text-[11px] text-slate-300">نقاط تلقائية وهدايا بصور حقيقية وأوسمة كل 350 طايو</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/5 rounded-xl p-2.5 border border-white/10">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-400/20 text-indigo-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-bus"></i></span>
+                            <div>
+                                <p class="font-extrabold text-white">حجز الرحلات ومتابعة المدفوعات</p>
+                                <p class="text-[11px] text-slate-300">المدفوع، المتبقي، حالة خالص، وتصدير كشف Excel</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="py-16 px-4 max-w-6xl mx-auto space-y-10">
+        <div class="text-center space-y-2 max-w-2xl mx-auto">
+            <span class="text-xs font-extrabold text-amber-400 uppercase tracking-wider">كل أدوات الخدمة في مكان واحد</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white">مميزات مصممة خصيصاً لخدام ومخدومي الكنيسة</h2>
+            <p class="text-sm text-slate-300">سواء كانت خدمتك حضانة، ابتدائي، إعدادي، ثانوي، جامعة أو شباب — المنصة تتكيف تلقائياً مع فصولك ومراحلك.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <article class="glass-card rounded-3xl p-6 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl"><i class="fa-solid fa-church"></i></div>
+                <h3 class="font-black text-lg text-white">تعدد الكنائس والتخصيص الكامل</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">سجّل كنيستك وخدمتك في دقائق، احصل على كود انضمام فريد، غيّر اللوجو والخلفية، وتضبط الفصول تلقائياً حسب الفئة المستهدفة مع عزل كامل للبيانات.</p>
+            </article>
+
+            <article class="glass-card rounded-3xl p-6 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-xl"><i class="fa-solid fa-qrcode"></i></div>
+                <h3 class="font-black text-lg text-white">حضور بالـ QR وعمل أوفلاين</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">كارت QR خاص لكل مخدوم، تسجيل حضور فوري بكاميرا الموبايل أو بالبحث السريع، مع حفظ محلي أوفلاين ومزامنة تلقائية بمجرد عودة الإنترنت.</p>
+            </article>
+
+            <article class="glass-card rounded-3xl p-6 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-sky-400/20 text-sky-300 flex items-center justify-center text-xl"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                <h3 class="font-black text-lg text-white">الافتقاد الذكي والتقارير الشهرية</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">توزيع المتغيبين على خدام كل فصل، سجل افتقاد سري للخدام فقط، تواصل سريع بالواتساب مع المخدوم وولي الأمر، وتقارير Excel و PDF جاهزة.</p>
+            </article>
+
+            <article class="glass-card rounded-3xl p-6 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-yellow-400/20 text-yellow-300 flex items-center justify-center text-xl"><i class="fa-solid fa-gift"></i></div>
+                <h3 class="font-black text-lg text-white">متجر الطايو والأوسمة والأنشطة</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">أنشطة يومية متجددة تلقائياً، تجميع نقاط طايو من الحضور والمسابقات، متجر هدايا بصور حقيقية، وأوسمة ورتب تلقائية كل 350 طايو.</p>
+            </article>
+
+            <article class="glass-card rounded-3xl p-6 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-400/20 text-indigo-300 flex items-center justify-center text-xl"><i class="fa-solid fa-bus-simple"></i></div>
+                <h3 class="font-black text-lg text-white">حجز الرحلات والمؤتمرات والمالية</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">حجز أونلاين للرحلات والمؤتمرات، تسجيل المبلغ المدفوع وحساب المتبقي وحالة «خالص»، تقسيم الأوتوبيسات والغرف، وتصدير كشف Excel.</p>
+            </article>
+
+            <article class="glass-card rounded-3xl p-6 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-rose-400/20 text-rose-300 flex items-center justify-center text-xl"><i class="fa-solid fa-book-bible"></i></div>
+                <h3 class="font-black text-lg text-white">قراءة الكتاب والأسئلة السرية والمكتبة</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">تحدي قراءة إصحاح يومي بين الفصول بعداد Streak، صندوق أسئلة سرية آمن، بروفايل خاص بطلبات صداقة، ومكتبة تحضير دروس وألعاب للخدام.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="py-14 px-4 bg-[#0a1834] border-y border-amber-400/15">
+        <div class="max-w-5xl mx-auto space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-xs font-extrabold text-amber-400">ابدأ في أقل من دقيقتين</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">كيف تبدأ استخدام المنصة في كنيستك؟</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="glass-card rounded-3xl p-6 text-center space-y-3">
+                    <div class="w-12 h-12 mx-auto rounded-full btn-gold font-black text-lg flex items-center justify-center shadow">1</div>
+                    <h3 class="font-extrabold text-base text-white">سجّل كنيستك وخدمتك</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">افتح المنصة واضغط «سجّل كنيستك»، أدخل اسم الكنيسة والإيبارشية والفئة المستهدفة وحساب أمين الخدمة.</p>
+                </div>
+                <div class="glass-card rounded-3xl p-6 text-center space-y-3">
+                    <div class="w-12 h-12 mx-auto rounded-full btn-gold font-black text-lg flex items-center justify-center shadow">2</div>
+                    <h3 class="font-extrabold text-base text-white">شارك كود الكنيسة</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">أرسل كود الانضمام ورابط التطبيق للخدام والمخدومين؛ أول ما يدخلوا الكود يتحول التطبيق لهوية كنيستك.</p>
+                </div>
+                <div class="glass-card rounded-3xl p-6 text-center space-y-3">
+                    <div class="w-12 h-12 mx-auto rounded-full btn-gold font-black text-lg flex items-center justify-center shadow">3</div>
+                    <h3 class="font-extrabold text-base text-white">ابدأ الخدمة فوراً</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">ارفع كشف المخدومين بـ Excel أو سجّلهم، وابدأ الحضور بالـ QR والافتقاد والأنشطة والرحلات مباشرة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security & Privacy Section -->
+    <section id="security" class="py-16 px-4 max-w-5xl mx-auto">
+        <div class="glass-card rounded-[2rem] p-6 sm:p-10 border-emerald-400/30 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-400/30">
+                        <i class="fa-solid fa-lock"></i>
+                        تأمين شامل وخصوصية كاملة
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">بيانات كنيستك سرية 100% ولا تُستخدم في أي ذكاء اصطناعي</h2>
+                </div>
+                <a href="./privacy-policy.html" class="text-xs font-extrabold text-amber-300 hover:underline">اقرأ سياسة الخصوصية ←</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                <div class="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-1.5">
+                    <p class="font-black text-emerald-300"><i class="fa-solid fa-ban ml-1"></i> سياسة Zero-AI</p>
+                    <p class="text-slate-300">لا يتم إرسال أو تخزين أي بيانات على أي نموذج أو خدمة ذكاء اصطناعي نهائياً.</p>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-1.5">
+                    <p class="font-black text-amber-300"><i class="fa-solid fa-key ml-1"></i> تشفير كلمات السر</p>
+                    <p class="text-slate-300">تشفير كلمات السر بخوارزمية Salted SHA-256 قبل الحفظ مع حماية ضد التخمين.</p>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-1.5">
+                    <p class="font-black text-sky-300"><i class="fa-solid fa-database ml-1"></i> عزل تام لكل كنيسة</p>
+                    <p class="text-slate-300">مسار بيانات مستقل ومعزول لكل كنيسة؛ لا يمكن لأي كنيسة الاطلاع على بيانات غيرها.</p>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-1.5">
+                    <p class="font-black text-indigo-300"><i class="fa-solid fa-user-shield ml-1"></i> خصوصية الافتقاد</p>
+                    <p class="text-slate-300">أرقام أولياء الأمور وملاحظات الافتقاد والأسئلة السرية تظهر للخدام المعتمدين فقط.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-12 px-4 max-w-4xl mx-auto space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-black text-white text-center">الأسئلة الشائعة</h2>
+        <div class="space-y-3 text-sm">
+            <details class="glass-card rounded-2xl p-4 cursor-pointer" open>
+                <summary class="font-extrabold text-amber-300">هل المنصة مجانية للكنائس؟</summary>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">نعم، المنصة متاحة مجاناً للخدام والكنائس لإدارة الحضور والافتقاد والأنشطة والرحلات بكل سهولة.</p>
+            </details>
+            <details class="glass-card rounded-2xl p-4 cursor-pointer">
+                <summary class="font-extrabold text-amber-300">هل يعمل التطبيق على الأندرويد والآيفون والكمبيوتر؟</summary>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">نعم! للأندرويد يوجد ملف APK رسمي بتحديثات داخلية تلقائية (تثبّته مرة واحدة فقط)، وللآيفون والكمبيوتر يعمل مباشرة من المتصفح مع إمكانية إضافته للشاشة الرئيسية (Add to Home Screen).</p>
+            </details>
+            <details class="glass-card rounded-2xl p-4 cursor-pointer">
+                <summary class="font-extrabold text-amber-300">هل يمكن تسجيل الحضور في قاعة الكنيسة بدون إنترنت؟</summary>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">بالتأكيد! التطبيق يدعم العمل أوفلاين لتسجيل الحضور عبر أكثر من خادم في نفس الوقت، وبمجرد توفر الإنترنت تتم المزامنة تلقائياً بدون فقدان أي بيانات.</p>
+            </details>
+            <details class="glass-card rounded-2xl p-4 cursor-pointer">
+                <summary class="font-extrabold text-amber-300">هل الفصول ثابتة أم تتغير حسب المرحلة (حضانة / ابتدائي / إعدادي / ثانوي / جامعة)؟</summary>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">الفصول والمراحل مرنة تماماً وتتضبط تلقائياً بمجرد اختيار الفئة المستهدفة أثناء تسجيل كنيستك، ويمكن لأمين الخدمة تعديلها في أي وقت.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Final CTA & Contact Footer -->
+    <footer id="contact" class="mt-10 bg-[#040b19] border-t border-amber-400/20 py-12 px-4 text-center">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <h2 class="text-xl sm:text-2xl font-black text-white">جاهز تنقل خدمة كنيستك لمستوى جديد؟</h2>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="./index.html" class="btn-gold text-sm font-black px-6 py-3 rounded-2xl shadow-md transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>افتح المنصة الآن</span>
+                </a>
+                <a href="https://github.com/kerochristy2-collab/church-ministry-platform/releases/download/latest-apk/sunday-school-platform.apk" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold px-6 py-3 rounded-2xl shadow-md transition inline-flex items-center gap-2">
+                    <i class="fa-brands fa-android"></i>
+                    <span>تحميل APK الرسمي</span>
+                </a>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 space-y-3">
+                <p class="text-xs font-bold text-slate-300">
+                    صُمم بواسطة <span class="text-amber-300 font-black">kerollous fawzy</span>
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+                    <a href="mailto:kerollousfawzy@gmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 font-bold transition">
+                        <i class="fa-solid fa-envelope text-amber-400"></i>
+                        <span dir="ltr">kerollousfawzy@gmail.com</span>
+                    </a>
+                    <button type="button" onclick="openLandingSupportWhatsApp()" aria-label="الواتساب والدعم الفني" title="تواصل مباشر عبر واتساب" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>الواتساب والدعم</span>
+                    </button>
+                    <a href="./privacy-policy.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition">
+                        <i class="fa-solid fa-shield-halved text-sky-400"></i>
+                        <span>سياسة الخصوصية</span>
+                    </a>
+                </div>
+                <p class="text-[11px] text-slate-500">© 2026 منصة خدمة مدارس الأحد — جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openLandingSupportWhatsApp() {
+            const msg = encodeURIComponent('سلام ونعمة، أتواصل معك بخصوص منصة خدمة مدارس الأحد');
+            const target = 'https://wa.me/' + ['2015', '0175', '7757'].join('') + '?text=' + msg;
+            window.open(target, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
