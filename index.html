@@ -1305,12 +1305,12 @@
                                 <p class="text-[11px] text-slate-600">كود الانضمام: <code id="modalCurrentChurchCode" class="bg-white border border-amber-300 px-2 py-0.5 rounded font-black text-blue-950">SUNDAY-SCHOOL-2026</code></p>
                             </div>
                             <div class="flex gap-2">
-                                <input id="joinChurchCodeInput" type="text" placeholder="أدخل كود الكنيسة (مثلاً: SUNDAY-SCHOOL-2026 أو MARGIRGIS-2026)" class="app-input flex-1 text-xs p-2.5 rounded-xl uppercase font-bold">
-                                <button type="button" onclick="joinChurchByCode()" class="coptic-gradient text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow shrink-0">دخول</button>
+                                <input id="joinChurchCodeInput" type="text" onkeydown="if(event.key==='Enter') joinChurchByCode()" placeholder="أدخل كود الكنيسة السري الخاص بك..." class="app-input flex-1 text-xs p-2.5 rounded-xl uppercase font-bold">
+                                <button type="button" onclick="joinChurchByCode()" class="coptic-gradient text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow shrink-0">دخول بالكود</button>
                             </div>
-                            <div class="space-y-1.5">
-                                <p class="text-[11px] font-extrabold text-slate-600">الكنائس والخدمات المفعّلة على المنصة:</p>
-                                <div id="activeChurchesDirectoryList" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600 leading-relaxed flex items-start gap-2">
+                                <i class="fa-solid fa-lock text-emerald-700 mt-0.5 shrink-0"></i>
+                                <span>حفاظاً على خصوصية وأمان كل كنيسة، لا تظهر قائمة الكنائس للعامة — يمكنك الانتقال لكنيستك فقط بكتابة <strong>كود الانضمام</strong> الذي يشاركه معك أمين الخدمة.</span>
                             </div>
                         </div>
 
@@ -3934,22 +3934,9 @@
         }
 
         function renderActiveChurchesDirectory() {
-            const box = document.getElementById('activeChurchesDirectoryList');
-            if (!box) return;
-            const list = Object.values(platformChurchesRegistry).filter(c => c && c.status === 'active');
-            box.innerHTML = list.map(c => {
-                const isCurr = String(c.id) === String(activeChurchId);
-                return `
-                <div class="flex items-center justify-between gap-2 bg-slate-50 border ${isCurr ? 'border-amber-400 bg-amber-50/60' : 'border-slate-200'} rounded-xl p-2.5 text-xs">
-                    <div class="min-w-0">
-                        <p class="font-extrabold text-blue-950 truncate">⛪ ${escapeHtml(c.serviceName || c.name)}</p>
-                        <p class="text-[10px] text-slate-500 truncate">${escapeHtml(c.name || '')} • ${escapeHtml(c.diocese || '')} • كود: <b>${escapeHtml(c.code || '')}</b></p>
-                    </div>
-                    ${isCurr
-                        ? `<span class="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg shrink-0">✓ الحالية</span>`
-                        : `<button type="button" onclick="switchActiveChurchContext(platformChurchesRegistry['${escapeHtml(c.id)}'])" class="bg-blue-950 text-amber-300 text-[10px] font-extrabold px-3 py-1.5 rounded-lg shrink-0">دخول</button>`}
-                </div>`;
-            }).join('');
+            // حفاظاً على خصوصية الكنائس: لا يتم عرض قائمة الكنائس للعامة، والانتقال يتم بكتابة الكود فقط
+            const inp = document.getElementById('joinChurchCodeInput');
+            if (inp) inp.value = '';
         }
 
         function previewRegChurchLogo(input) {
