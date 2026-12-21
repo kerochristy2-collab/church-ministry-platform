@@ -6,16 +6,31 @@
       ".read": "auth != null",
       "$churchId": {
         ".write": "auth != null",
-        ".validate": "newData.hasChildren(['code', 'name', 'serviceName', 'status'])"
+        ".validate": "newData.val() == null || (newData.hasChildren(['code', 'name', 'serviceName', 'status']) && newData.child('code').isString() && newData.child('code').val().length <= 40 && newData.child('name').isString() && newData.child('name').val().length <= 160)"
       }
     },
     "platformBroadcast": {
       ".read": "auth != null",
-      ".write": "auth != null"
+      ".write": "auth != null",
+      ".validate": "newData.val() == null || newData.child('text').isString()"
     },
     "sundaySchoolPlatformV1": {
       ".read": "auth != null",
-      ".write": "auth != null"
+      ".write": "auth != null",
+      "attendanceLedger": {
+        "$sessionDate": {
+          "$youthKey": {
+            ".validate": "newData.val() == null || newData.hasChildren(['present'])"
+          }
+        }
+      },
+      "followupLogs": {
+        "$youthKey": {
+          "$logId": {
+            ".validate": "newData.val() == null || (newData.hasChildren(['note', 'servantId']) && newData.child('note').isString() && newData.child('note').val().length <= 600)"
+          }
+        }
+      }
     },
     "churches": {
       "$churchId": {
@@ -24,37 +39,37 @@
         "attendanceLedger": {
           "$sessionDate": {
             "$youthKey": {
-              ".validate": "newData.hasChildren(['present'])"
+              ".validate": "newData.val() == null || newData.hasChildren(['present'])"
             }
           }
         },
         "tayoStore": {
           "items": {
             "$itemId": {
-              ".validate": "newData.hasChildren(['name', 'cost'])"
+              ".validate": "newData.val() == null || (newData.hasChildren(['name', 'cost']) && newData.child('name').isString() && newData.child('name').val().length <= 150)"
             }
           },
           "orders": {
             "$orderId": {
-              ".validate": "newData.hasChildren(['itemId', 'userId', 'cost', 'status'])"
+              ".validate": "newData.val() == null || newData.hasChildren(['itemId', 'userId', 'cost', 'status'])"
             }
           }
         },
         "trips": {
           "$tripId": {
-            ".validate": "newData.hasChildren(['title'])"
+            ".validate": "newData.val() == null || (newData.hasChildren(['title']) && newData.child('title').isString() && newData.child('title').val().length <= 200)"
           }
         },
         "followupLogs": {
           "$youthKey": {
             "$logId": {
-              ".validate": "newData.hasChildren(['note', 'servantId'])"
+              ".validate": "newData.val() == null || (newData.hasChildren(['note', 'servantId']) && newData.child('note').isString() && newData.child('note').val().length <= 600)"
             }
           }
         },
         "lessonLibrary": {
           "$lessonId": {
-            ".validate": "newData.hasChildren(['title', 'authorId'])"
+            ".validate": "newData.val() == null || (newData.hasChildren(['title', 'authorId']) && newData.child('title').isString() && newData.child('title').val().length <= 200)"
           }
         }
       }

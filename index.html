@@ -12,6 +12,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="خدمة مدارس الأحد">
+    <!-- Security & Anti-AI Privacy Shield -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.googleapis.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; media-src 'self' blob:; frame-src 'self' https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self';">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cairo + Amiri -->
@@ -4010,11 +4015,12 @@
                 status: 'active',
                 createdAt: new Date().toISOString()
             };
+            const hashedLeaderPass = await hashPasswordSecure(leaderPass);
             const initialLeaderUser = {
                 id: 'leader_' + Date.now(),
                 name: leaderName,
                 phone: leaderPhone,
-                password: leaderPass,
+                password: hashedLeaderPass,
                 hasLogin: true,
                 role: 'leader',
                 stage: 'كل المراحل',
@@ -4300,7 +4306,7 @@
             };
 
             if (!newPhone) return showMsg('أدخل رقم موبايل صحيح.', false);
-            if (!curPass || !passwordsMatch(currentUser.password, curPass)) {
+            if (!curPass || !(await verifyPasswordSecure(currentUser.password, curPass))) {
                 return showMsg('كلمة السر الحالية غير صحيحة.', false);
             }
             if (newPass && newPass.length < 4) {
@@ -4313,7 +4319,7 @@
             const idx = ensureArray(state.users).findIndex(u => String(u.id) === String(currentUser.id));
             if (idx === -1) return showMsg('تعذر العثور على حساب الأدمن في قائمة المستخدمين.', false);
             state.users[idx].phone = newPhone;
-            if (newPass) state.users[idx].password = newPass;
+            if (newPass) state.users[idx].password = await hashPasswordSecure(newPass);
             state.users[idx].hasLogin = true;
             currentUser = state.users[idx];
             saveStateToLocalCache(state);
@@ -5299,6 +5305,93 @@
             const i = String(inputPass ?? '').trim();
             if (!s) return false;
             return s === i || toEnglishDigits(s) === toEnglishDigits(i);
+        }
+
+        // ================= SECURITY LAYER: Salted SHA-256 Hashing, Brute-Force Protection & Clickjacking Guard =================
+        try {
+            if (window.top && window.top !== window.self) {
+                window.top.location = window.self.location;
+            }
+        } catch (e) {}
+
+        function isPasswordHashed(storedPass) {
+            return String(storedPass || '').startsWith('sha256$');
+        }
+
+        async function sha256Hex(text) {
+            if (!window.crypto || !window.crypto.subtle || typeof TextEncoder === 'undefined') return '';
+            const bytes = new TextEncoder().encode(String(text || ''));
+            const hashBuf = await window.crypto.subtle.digest('SHA-256', bytes);
+            return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function constantTimeEqual(a, b) {
+            const sa = String(a || '');
+            const sb = String(b || '');
+            if (sa.length !== sb.length) return false;
+            let diff = 0;
+            for (let i = 0; i < sa.length; i++) diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+            return diff === 0;
+        }
+
+        async function hashPasswordSecure(plainPass) {
+            const clean = toEnglishDigits(String(plainPass ?? '').trim());
+            if (!clean) return '';
+            if (isPasswordHashed(clean)) return clean;
+            if (!window.crypto || !window.crypto.subtle || !window.crypto.getRandomValues) return clean;
+            const saltBytes = new Uint8Array(16);
+            window.crypto.getRandomValues(saltBytes);
+            const salt = Array.from(saltBytes).map(b => b.toString(16).padStart(2, '0')).join('');
+            const digest = await sha256Hex(`${salt}:${clean}`);
+            return digest ? `sha256$${salt}$${digest}` : clean;
+        }
+
+        async function verifyPasswordSecure(storedPass, inputPass) {
+            const s = String(storedPass ?? '').trim();
+            const i = toEnglishDigits(String(inputPass ?? '').trim());
+            if (!s || !i) return false;
+            if (isPasswordHashed(s)) {
+                const parts = s.split('$');
+                if (parts.length !== 3) return false;
+                const digest = await sha256Hex(`${parts[1]}:${i}`);
+                return Boolean(digest) && constantTimeEqual(digest, parts[2]);
+            }
+            return passwordsMatch(s, inputPass);
+        }
+
+        const LOGIN_MAX_ATTEMPTS = 5;
+        const LOGIN_LOCKOUT_MS = 5 * 60 * 1000;
+        function getLoginAttemptStore() {
+            try { return JSON.parse(localStorage.getItem('ssp_login_guard_v1') || '{}') || {}; } catch (e) { return {}; }
+        }
+        function saveLoginAttemptStore(store) {
+            try { localStorage.setItem('ssp_login_guard_v1', JSON.stringify(store)); } catch (e) {}
+        }
+        function checkLoginRateLimit(phone) {
+            const key = normalizePhone(phone) || String(phone || '');
+            if (!key) return { blocked: false, remainingSec: 0 };
+            const store = getLoginAttemptStore();
+            const rec = store[key];
+            if (rec && rec.lockedUntil && Date.now() < rec.lockedUntil) {
+                return { blocked: true, remainingSec: Math.ceil((rec.lockedUntil - Date.now()) / 1000) };
+            }
+            return { blocked: false, remainingSec: 0 };
+        }
+        function recordLoginAttempt(phone, success) {
+            const key = normalizePhone(phone) || String(phone || '');
+            if (!key) return;
+            const store = getLoginAttemptStore();
+            if (success) {
+                delete store[key];
+            } else {
+                const prev = store[key] || { count: 0, lockedUntil: 0 };
+                const nextCount = (prev.lockedUntil && Date.now() >= prev.lockedUntil) ? 1 : (prev.count + 1);
+                store[key] = {
+                    count: nextCount,
+                    lockedUntil: nextCount >= LOGIN_MAX_ATTEMPTS ? (Date.now() + LOGIN_LOCKOUT_MS) : 0
+                };
+            }
+            saveLoginAttemptStore(store);
         }
 
         let tempAnnImageBase64 = '';
@@ -6738,7 +6831,7 @@
                         }
                         existingUser.name = name || existingUser.name;
                         existingUser.phone = phone;
-                        existingUser.password = password;
+                        existingUser.password = await hashPasswordSecure(password);
                         existingUser.hasLogin = true;
                         existingUser.linkedAt = new Date().toISOString();
                         const regGradeVal = document.getElementById('regGrade').value;
@@ -6777,11 +6870,12 @@
 
                 const now = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
                 const newUserId = 'u_' + Date.now();
+                const hashedRegPassword = await hashPasswordSecure(password);
                 const newUser = {
                     id: newUserId,
                     name,
                     phone,
-                    password,
+                    password: hashedRegPassword,
                     hasLogin: true,
                     role: regSelectedRole,
                     grade: regSelectedRole === 'youth' ? document.getElementById('regGrade').value : (regSelectedRole === 'leader' ? 'أمين الخدمة' : 'خادم'),
@@ -6983,7 +7077,7 @@
             if (!req) return show('الكود غير صحيح أو تم حذفه/استخدامه. راجع أمين الخدمة.');
             const oldPassword = user.password;
             const oldRequests = state.passwordResetRequests;
-            user.password = password;
+            user.password = await hashPasswordSecure(password);
             user.hasLogin = true;
             state.passwordResetRequests = oldRequests.filter(r => String(r.id) !== String(req.id));
             if (await saveState()) {
@@ -7040,6 +7134,14 @@
                 return;
             }
 
+            const rateState = checkLoginRateLimit(phone);
+            if (rateState.blocked) {
+                const mins = Math.ceil(rateState.remainingSec / 60);
+                err.textContent = `🔒 تم إيقاف محاولات الدخول مؤقتاً للحماية بعد عدة محاولات خاطئة. حاول مرة أخرى بعد ${mins} دقيقة.`;
+                err.classList.remove('hidden');
+                return;
+            }
+
             const origBtnHtml = btn ? btn.innerHTML : '';
             if (btn) {
                 btn.disabled = true;
@@ -7058,6 +7160,7 @@
                 }
 
                 if (!matchedByPhone) {
+                    recordLoginAttempt(phone, false);
                     err.textContent = 'رقم الموبايل غير مسجل! تأكد من الرقم أو اضغط على (إنشاء حساب جديد).';
                     err.classList.remove('hidden');
                     return;
@@ -7069,10 +7172,22 @@
                     return;
                 }
 
-                if (!passwordsMatch(matchedByPhone.password, password)) {
-                    err.textContent = 'كلمة السر غير صحيحة! تأكد من كلمة السر وحاول مرة أخرى.';
+                const validPass = await verifyPasswordSecure(matchedByPhone.password, password);
+                if (!validPass) {
+                    recordLoginAttempt(phone, false);
+                    const nextLimit = checkLoginRateLimit(phone);
+                    err.textContent = nextLimit.blocked
+                        ? '🔒 تم تجاوز الحد المسموح للمحاولات الخاطئة. تم قفل الدخول مؤقتاً لمدة 5 دقائق للحماية.'
+                        : 'كلمة السر غير صحيحة! تأكد من كلمة السر وحاول مرة أخرى.';
                     err.classList.remove('hidden');
                     return;
+                }
+
+                recordLoginAttempt(phone, true);
+                if (!isPasswordHashed(matchedByPhone.password)) {
+                    matchedByPhone.password = await hashPasswordSecure(password);
+                    saveStateToLocalCache(state);
+                    if (typeof persistState === 'function') persistState().catch(() => {});
                 }
 
                 err.classList.add('hidden');
